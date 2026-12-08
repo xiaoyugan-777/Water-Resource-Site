@@ -110,21 +110,3 @@ html[data-landing-theme] body.case-studies-page .case-rail-reset { min-height:70
  html[data-landing-theme] body.case-studies-page .hx-case-layout { padding-left:68px; }
  html[data-landing-theme] body.case-studies-page .hx-case-layout > .hx-case-panel { left:68px; }
 }
-
-@media (max-width:760px) {
-  html[data-landing-theme] body.case-studies-page .hx-case-nav { padding-inline:0; align-items:stretch; }
-  html[data-landing-theme] body.case-studies-page .hx-stage .hx-map-summary {
-    max-width:calc(100% - 24px);
-    left:12px;
-    right:auto;
-  }
-  html[data-landing-theme] body.case-studies-page .hx-case-layout > .hx-case-panel {
-    width:min(330px,calc(100% - 68px));
-    min-height:0;
-  }
-  html[data-landing-theme] body.case-studies-page .hx-case-tabs { padding-right:44px; }
-  html[data-landing-theme] body.case-studies-page .case-panel-close {
-    right:0; top:0; width:44px; height:48px;
-  }
-  html[data-landing-theme] body.case-studies-page .hx-case-panel-scroll { padding:14px; }
-}
