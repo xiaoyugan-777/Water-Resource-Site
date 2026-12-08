@@ -3,6 +3,7 @@
   --hub-footer-brand-height: 108px;
   --hub-footer-logo-size: 52px;
   --hub-footer-font-size: 21px;
+  --hub-footer-link-font-size: 11px;
   --hub-footer-brand-gap: 17px;
   box-sizing: border-box;
   display: grid;
@@ -48,6 +49,7 @@
 .hub-footer .hub-footer-links a {
   color: #647b8c;
   font: inherit;
+  font-size: var(--hub-footer-link-font-size);
   text-decoration: none;
 }
 
@@ -62,6 +64,7 @@
     --hub-footer-brand-height: 90px;
     --hub-footer-logo-size: 38px;
     --hub-footer-font-size: 17px;
+    --hub-footer-link-font-size: 9px;
     --hub-footer-brand-gap: 10px;
     padding-inline: 16px;
   }
