@@ -1,33 +1,40 @@
 /* Shared by every public page, independently of its page layout or theme. */
 .hub-footer {
+  --hub-footer-brand-height: 108px;
+  --hub-footer-logo-size: 52px;
+  --hub-footer-font-size: 21px;
+  --hub-footer-brand-gap: 17px;
   box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: start;
-  gap: 14px;
   width: 100%;
   margin: 0;
-  padding: 20px max(24px, calc((100% - 1100px) / 2));
+  padding: 0 24px 24px;
   border-top: 1px solid #ccd6de;
   background: #edf0f3;
   color: #20394b;
-  font: 400 16px Arial, Helvetica, sans-serif;
+  font: 400 var(--hub-footer-font-size) / 1.15 Arial, Helvetica, sans-serif;
 }
 
 .hub-footer .hub-footer-brand {
   display: flex;
   align-items: center;
-  gap: 16px;
+  min-height: var(--hub-footer-brand-height);
+  gap: var(--hub-footer-brand-gap);
   color: #20394b;
-  font: 900 15px / 1.1 Arial, Helvetica, sans-serif;
+  font: inherit;
+  letter-spacing: -.035em;
   text-decoration: none;
 }
+
+.hub-footer-brand strong { font-weight: 760; }
 
 .hub-footer-brand img {
   display: block;
   flex: none;
-  width: 38px;
-  height: 38px;
+  width: var(--hub-footer-logo-size);
+  height: var(--hub-footer-logo-size);
   object-fit: contain;
 }
 
@@ -40,7 +47,7 @@
 
 .hub-footer .hub-footer-links a {
   color: #647b8c;
-  font-size: 12px;
+  font: inherit;
   text-decoration: none;
 }
 
@@ -50,6 +57,12 @@
   text-decoration: underline;
 }
 
-@media (max-width: 700px) {
-  .hub-footer { padding-inline: 16px; }
+@media (max-width: 600px) {
+  .hub-footer {
+    --hub-footer-brand-height: 90px;
+    --hub-footer-logo-size: 38px;
+    --hub-footer-font-size: 17px;
+    --hub-footer-brand-gap: 10px;
+    padding-inline: 16px;
+  }
 }
