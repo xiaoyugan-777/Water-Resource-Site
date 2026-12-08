@@ -215,6 +215,12 @@ html .nature-landing .landing-hero-content { padding-bottom: 64px; }
   html .nature-landing .landing-hero-content { padding-bottom: 56px; }
 }
 
+/* The homepage has one action and no footer inside the hero. */
+body.landing-home.nature-landing .landing-hero { min-height: 0; }
+body.landing-home.nature-landing .landing-hero-content {
+  padding-block: clamp(60px, 6vw, 88px) clamp(48px, 5vw, 72px);
+}
+
 
 /* Shared blue-white palette throughout the landing page, independent of saved tool theme. */
 html[data-landing-theme] body.nature-landing { --landing-bg:#fff; --landing-ink:#20394b; --landing-muted:#647b8c; --landing-accent:#287fae; --landing-line:#dbe5ed; color-scheme:light; background:#fff; color:#20394b; }
