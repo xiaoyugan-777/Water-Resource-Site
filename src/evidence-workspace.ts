@@ -10,28 +10,19 @@
   const workspace = document.createElement('div');
   workspace.className = 'evidence-workspace';
   workspace.innerHTML = `
-    <header class="evidence-workspace-name"><h1>Evidence explorer</h1><span>Hawaiʻi NbS research</span></header>
-    <details class="evidence-geography" open>
-      <summary>Geographic scope <span data-current-place></span></summary>
+    <aside class="evidence-geography" aria-labelledby="evidence-geography-title">
+      <div class="evidence-workspace-name"><strong>Evidence explorer</strong><span>Hawaiʻi NbS research</span></div>
       <div class="evidence-geography-body">
+        <h2 id="evidence-geography-title">Geographic scope</h2>
         <label class="evidence-place-search"><span class="evidence-sr-only">Search islands and study areas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><input type="search" placeholder="Find an island or area" autocomplete="off" /></label>
         <fieldset class="evidence-place-list"><legend class="evidence-sr-only">Choose a geographic scope</legend><div data-evidence-places></div></fieldset>
         <p class="evidence-place-empty" hidden>No places match your search.</p>
       </div>
-    </details>
-    <details class="evidence-customize" open><summary>Customize chart</summary></details>`;
+    </aside>
+    <div class="evidence-main-panel"></div>`;
   root.prepend(workspace);
-  const geography = workspace.querySelector<HTMLDetailsElement>('.evidence-geography');
-  const customize = workspace.querySelector<HTMLDetailsElement>('.evidence-customize');
-  customize!.append(settings);
-  workspace.append(analytics);
-  const compact = window.matchMedia('(max-width: 760px)');
-  const setLayout = () => {
-    geography!.open = !compact.matches;
-    customize!.open = !compact.matches;
-  };
-  setLayout();
-  compact.addEventListener('change', setLayout);
+  const mainPanel = workspace.querySelector<HTMLElement>('.evidence-main-panel');
+  mainPanel!.append(settings, analytics);
   scope.closest('label')!.hidden = true;
   settings.setAttribute('aria-label', 'Chart dimensions');
 
@@ -42,31 +33,27 @@
   const source = document.createElement('p');
   source.className = 'evidence-source';
   source.innerHTML = 'Source: <a href="../assets/data/nbs-papers.json" download>Hawaiʻi NbS Hub case-study collection</a> · <a href="#evidence-methods">About this data</a>';
-  const footer = document.createElement('footer');
-  footer.className = 'evidence-chart-footer';
-  const download = toolbar.querySelector<HTMLButtonElement>('.evidence-download');
-  if (!download) return;
-  footer.append(source, download);
-  analytics.append(footer);
+  analytics.append(source);
   root.dataset.evidenceView = 'matrix';
 
   const placeSearch = workspace.querySelector<HTMLInputElement>('input[type="search"]');
   const places = workspace.querySelector<HTMLElement>('[data-evidence-places]');
   const empty = workspace.querySelector<HTMLElement>('.evidence-place-empty');
+  const download = toolbar.querySelector<HTMLButtonElement>('.evidence-download');
+  if (!placeSearch || !places || !empty || !download) return;
   const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036fʻ‘’']/g, '').toLowerCase();
 
   const syncSelection = () => {
-    geography!.querySelector<HTMLElement>('[data-current-place]')!.textContent = scope.selectedOptions[0]?.textContent || 'All islands';
-    places!.querySelectorAll<HTMLInputElement>('input').forEach(input => {
+    places.querySelectorAll('input').forEach(input => {
       input.checked = input.value === scope.value;
-      input.closest('label')!.classList.toggle('is-selected', input.checked);
+      input.closest('label')?.classList.toggle('is-selected', input.checked);
     });
   };
   const renderPlaces = () => {
-    const query = normalize(placeSearch!.value.trim());
+    const query = normalize(placeSearch.value.trim());
     const options = [...scope.options].filter(option => option.value !== 'sidebar');
-    const visible = options.filter(option => !option.value || normalize(option.textContent).includes(query));
-    places!.replaceChildren();
+    const visible = options.filter(option => !option.value || normalize(option.textContent ?? '').includes(query));
+    places.replaceChildren();
     visible.forEach(option => {
       const label = document.createElement('label');
       label.className = 'evidence-place-option';
@@ -77,60 +64,58 @@
       const text = document.createElement('span');
       text.textContent = option.textContent;
       label.append(radio, text);
-      places!.append(label);
+      places.append(label);
     });
-    empty!.hidden = !query || visible.some(option => option.value);
+    empty.hidden = !query || visible.some(option => option.value);
     syncSelection();
   };
-  places!.addEventListener('change', event => {
-    const target = event.target as HTMLInputElement;
-    if (target.type !== 'radio') return;
-    scope.value = target.value;
+  places.addEventListener('change', event => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || input.type !== 'radio') return;
+    scope.value = input.value;
     scope.dispatchEvent(new Event('change', { bubbles: true }));
     syncSelection();
-    if (compact.matches) {
-      geography!.open = false;
-      geography!.querySelector<HTMLElement>('summary')!.focus({ preventScroll: true });
-    }
   });
-  placeSearch!.addEventListener('input', renderPlaces);
+  placeSearch.addEventListener('input', renderPlaces);
   new MutationObserver(renderPlaces).observe(scope, { childList: true });
 
   const preferredAxes = () => {
     const row = root.querySelector<HTMLSelectElement>('[data-matrix-rows]');
     const column = root.querySelector<HTMLSelectElement>('[data-matrix-columns]');
-    if (!row!.options.length || !column!.options.length) return;
-    row!.value = 'ecosystem';
-    column!.value = 'nbs';
-    row!.dispatchEvent(new Event('change', { bubbles: true }));
+    if (!row || !column || !row.options.length || !column.options.length) return;
+    row.value = 'ecosystem';
+    column.value = 'nbs';
+    row.dispatchEvent(new Event('change', { bubbles: true }));
   };
   let axesInitialized = false;
-  const setView = (view: string) => {
+  const setView = (view: 'matrix' | 'table') => {
     root.dataset.evidenceView = view;
-    toolbar.querySelectorAll<HTMLElement>('[data-evidence-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.evidenceView === view)));
+    toolbar.querySelectorAll<HTMLButtonElement>('[data-evidence-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.evidenceView === view)));
   };
   toolbar.addEventListener('click', event => {
     const button = (event.target as Element | null)?.closest<HTMLButtonElement>('[data-evidence-view]');
-    if (button?.dataset.evidenceView) setView(button.dataset.evidenceView);
+    const view = button?.dataset.evidenceView;
+    if (view === 'matrix' || view === 'table') setView(view);
   });
-  settings.querySelector<HTMLElement>('.evidence-reset')!.addEventListener('click', () => {
+  settings.querySelector<HTMLElement>('.evidence-reset')?.addEventListener('click', () => {
     setView('matrix');
     preferredAxes();
-    placeSearch!.value = '';
+    placeSearch.value = '';
     renderPlaces();
   });
 
   const syncChart = () => {
     const row = root.querySelector<HTMLSelectElement>('[data-matrix-rows]');
     const column = root.querySelector<HTMLSelectElement>('[data-matrix-columns]');
-    if (!axesInitialized && row!.options.length && column!.options.length) {
+    if (!row || !column) return;
+    if (!axesInitialized && row.options.length && column.options.length) {
       axesInitialized = true;
       preferredAxes();
       return;
     }
-    root.dataset.evidenceColumns = column!.value;
-    const rowLabel = row!.selectedOptions[0]?.textContent;
-    const columnLabel = column!.selectedOptions[0]?.textContent;
+    root.dataset.evidenceColumns = column.value;
+    const rowLabel = row.selectedOptions[0]?.textContent;
+    const columnLabel = column.selectedOptions[0]?.textContent;
     if (rowLabel && columnLabel) root.querySelector<HTMLElement>('.hx-analytics-heading h2')!.textContent = `${rowLabel} by ${columnLabel}`;
     download.disabled = !grid.querySelector<HTMLTableElement>('table');
     syncSelection();
@@ -139,15 +124,15 @@
 
   download.addEventListener('click', () => {
     const table = grid.querySelector<HTMLTableElement>('table');
-    if (!table) return;
-    const headers = [...table.tHead!.rows[0].cells].slice(1, -1).map(cell => cell.textContent.trim());
-    const rowLabel = root.querySelector<HTMLSelectElement>('[data-matrix-rows]')!.selectedOptions[0].textContent;
-    const columnLabel = root.querySelector<HTMLSelectElement>('[data-matrix-columns]')!.selectedOptions[0].textContent;
-    const scopeLabel = scope.selectedOptions[0].textContent;
-    const rows = [[rowLabel, columnLabel, 'Unique papers', 'Geographic scope']];
+    if (!table?.tHead?.rows.length || !table.tBodies.length) return;
+    const headers = [...table.tHead.rows[0].cells].slice(1, -1).map(cell => (cell.textContent ?? '').trim());
+    const rowLabel = root.querySelector<HTMLSelectElement>('[data-matrix-rows]')?.selectedOptions[0]?.textContent ?? '';
+    const columnLabel = root.querySelector<HTMLSelectElement>('[data-matrix-columns]')?.selectedOptions[0]?.textContent ?? '';
+    const scopeLabel = scope.selectedOptions[0]?.textContent ?? '';
+    const rows: (string | number)[][] = [[rowLabel, columnLabel, 'Unique papers', 'Geographic scope']];
     [...table.tBodies[0].rows].forEach(row => {
       const cells = [...row.cells];
-      headers.forEach((header, index) => rows.push([cells[0].textContent.trim(), header, String(Number(cells[index + 1].textContent.trim()) || 0), scopeLabel]));
+      headers.forEach((header, index) => rows.push([(cells[0].textContent ?? '').trim(), header, Number((cells[index + 1].textContent ?? '').trim()) || 0, scopeLabel]));
     });
     const csv = rows.map(row => row.map(value => `"${String(value).replaceAll('"', '""')}"`).join(',')).join('\r\n');
     const url = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }));
