@@ -2,12 +2,12 @@
 .hub-footer {
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 14px;
   width: 100%;
   margin: 0;
-  padding: 20px max(32px, calc((100% - 1100px) / 2));
+  padding: 20px max(24px, calc((100% - 1100px) / 2));
   border-top: 1px solid #ccd6de;
   background: #edf0f3;
   color: #20394b;
@@ -34,7 +34,7 @@
 .hub-footer .hub-footer-links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 12px 22px;
 }
 
@@ -51,10 +51,5 @@
 }
 
 @media (max-width: 700px) {
-  .hub-footer { padding-inline: 24px; }
-}
-
-@media (max-width: 620px) {
-  .hub-footer { grid-template-columns: minmax(0, 1fr); }
-  .hub-footer .hub-footer-links { justify-content: flex-start; }
+  .hub-footer { padding-inline: 16px; }
 }
