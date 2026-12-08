@@ -1,6 +1,6 @@
 # Water Resource Site
 
-Static multi-page website built with plain HTML, CSS, and JavaScript.
+Static multi-page website built with plain HTML, CSS, and TypeScript.
 
 This project is a customized site based on the visual style of the Nature-based Solutions Initiative page. It now includes:
 
@@ -54,9 +54,51 @@ Use this section to record what was completed each week.
 
 - HTML
 - CSS
-- JavaScript
+- TypeScript
 
-No framework, package manager, or build step is required.
+The deployed site has no runtime framework or server dependency. TypeScript source files are compiled to browser-ready JavaScript before deployment.
+
+## Development
+
+Install the development and test dependencies:
+
+```bash
+npm ci
+npm ci --prefix tooling/react-prototype
+python3 -m venv .venv
+.venv/bin/python -m pip install -r scripts/requirements-hcdp.txt
+```
+
+The maintained browser source lives in `src/`. Compiled files are written to `assets/js/` so the existing static HTML pages and GitHub Pages deployment continue to use the same script URLs.
+
+```bash
+npm run typecheck  # Check the static site and React prototype without emitting files
+npm run build      # Compile src/*.ts to assets/js/*.js
+npm test           # Run TypeScript checks and the Python test suite
+npm run check      # Type-check, build, and run all tests
+```
+
+After changing a static-site TypeScript file in `src/`, run `npm run build` and include the corresponding generated `assets/js/` update with the source change.
+
+The shared `src/landing-theme-init.ts` script is loaded from the document head, before the page renders, so the saved light theme is restored without waiting for the main script.
+
+The React map prototype (`app/map/page.tsx` and `components/DataDrivenMap.tsx`) is checked through `tsconfig.react-prototype.json` with its own locked dependencies under `tooling/react-prototype/`. It does not emit JavaScript or participate in static-site deployment. Use `npm run typecheck:prototype` to check it alone, or `npm run typecheck:static` to check only `src/`.
+
+### Preview the React map locally
+
+The preview requires Node.js 20.9 or later. From the repository root, install the isolated preview dependencies and start the preview:
+
+```bash
+npm ci --prefix tooling/react-prototype
+npm run preview:prototype
+```
+
+Open [http://127.0.0.1:8766/map](http://127.0.0.1:8766/map). If that port is busy, run `npm run preview:prototype -- --port 8767` and open the URL printed by the command. Press Ctrl+C to stop. The preview copies the prototype into a temporary directory at startup, so restart it after editing either source file. No preview files are generated in the static site.
+
+1. Confirm the map shows four region boundaries and the sidebar prompts you to select a region. The OpenStreetMap basemap tiles require internet access.
+2. Hover over a region. Its border should thicken and its name should appear.
+3. Click a region, then select a different one. The popup should show the selected name and risk score, and the sidebar should update to the same region. North Harbor has a risk score of 24.
+4. Click South Creek to verify the no-data view. Close the popup and click the region again to confirm it reopens.
 
 ## Project Layout
 
@@ -68,7 +110,10 @@ waterresources/
 │   ├── images/
 │   │   └── partners-tool-demo.png
 │   └── js/
-│       └── main.js
+│       └── main.js                 # generated browser output
+├── src/
+│   ├── globals.d.ts                # shared browser and domain types
+│   └── main.ts                     # maintained TypeScript source
 ├── pages/
 │   ├── about.html
 │   ├── bibliography.html
@@ -82,7 +127,7 @@ waterresources/
 │   ├── news.html
 │   ├── outputs.html
 │   ├── privacy-policy.html
-│   ├── research.html
+│   ├── partners.html
 │   ├── strategic-partners.html
 │   ├── support.html
 │   ├── team.html
@@ -96,7 +141,7 @@ waterresources/
 ## Main Pages
 
 - `index.html`: homepage
-- `pages/research.html`: Partners page
+- `pages/partners.html`: Partners page
 - `pages/tool.html`: Tool page
 - `pages/evidence-tool.html`: CIROH-NbS InEvalTool placeholder page
 
@@ -122,7 +167,7 @@ The `Partners` menu includes a dropdown with:
 
 These dropdown items currently jump to sections inside:
 
-- `pages/research.html`
+- `pages/partners.html`
 
 ## Partners Page
 
@@ -132,7 +177,7 @@ The Partners page currently contains three sections:
 - Technical partners
 - aina group
 
-Each section is styled as a simple single-column table so it can later be expanded into a fuller table layout.
+Each section includes an overview, the partners’ roles, and the associated partner list.
 
 ## Tutorial: How to Open and View This Website
 
@@ -250,5 +295,6 @@ The original CIROH-NbS collaboration poster is preserved in the repository as a 
 
 ## Notes
 
-- The site is fully static and does not require Node.js or npm.
+- The published site is fully static and does not require Node.js or npm at runtime.
+- Local development requires Node.js and npm to type-check and compile the TypeScript source.
 - Several pages are still placeholders and can be filled with final content later.

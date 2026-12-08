@@ -1,0 +1,644 @@
+{
+  "legend": {
+    "Developed": "#ad5957",
+    "Cultivated land": "#edb945",
+    "Pasture & grassland": "#b5c874",
+    "Forest": "#397051",
+    "Shrubland": "#8f9658",
+    "Wetland": "#7ab8b4",
+    "Bare land & shore": "#c8afa0",
+    "Open water": "#5494bf"
+  },
+  "classes": {
+    "ad5957": "Impervious surface",
+    "ad5958": "Developed open space",
+    "edb945": "Cultivated land",
+    "b5c874": "Pasture / hay",
+    "b5c875": "Grassland",
+    "397051": "Deciduous forest",
+    "397052": "Evergreen forest",
+    "397053": "Mixed forest",
+    "8f9658": "Scrub / shrub",
+    "7ab8b4": "Palustrine forested wetland",
+    "7ab8b5": "Palustrine scrub / shrub wetland",
+    "7ab8b6": "Palustrine emergent wetland",
+    "7ab8b7": "Estuarine forested wetland",
+    "7ab8b8": "Estuarine scrub / shrub wetland",
+    "7ab8b9": "Estuarine emergent wetland",
+    "7ab8ba": "Palustrine aquatic bed",
+    "7ab8bb": "Estuarine aquatic bed",
+    "c8afa0": "Unconsolidated shore",
+    "c8afa1": "Bare land",
+    "5494bf": "Open water"
+  },
+  "sheets": [
+    {
+      "file": "kahoolawe-overview-0-0.png",
+      "bounds": [
+        [
+          20.499681834,
+          -156.70139951
+        ],
+        [
+          20.634923731,
+          -156.492271711
+        ]
+      ],
+      "level": "overview",
+      "year": 2005,
+      "island": "kahoolawe"
+    },
+    {
+      "file": "kahoolawe-detail-0-0.png",
+      "bounds": [
+        [
+          20.500691545,
+          -156.701040183
+        ],
+        [
+          20.633914907,
+          -156.492990364
+        ]
+      ],
+      "level": "detail",
+      "year": 2005,
+      "island": "kahoolawe"
+    },
+    {
+      "file": "hawaii-overview-0-0.png",
+      "bounds": [
+        [
+          18.910486667,
+          -156.063236332
+        ],
+        [
+          20.269294559,
+          -154.806313586
+        ]
+      ],
+      "level": "overview",
+      "year": 2010,
+      "island": "Hawaii"
+    },
+    {
+      "file": "hawaii-detail-0-0.png",
+      "bounds": [
+        [
+          19.923072231,
+          -156.061799027
+        ],
+        [
+          20.268620408,
+          -155.693849087
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Hawaii"
+    },
+    {
+      "file": "hawaii-detail-1-0.png",
+      "bounds": [
+        [
+          19.923072231,
+          -155.693849087
+        ],
+        [
+          20.268620408,
+          -155.325899147
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Hawaii"
+    },
+    {
+      "file": "hawaii-detail-2-0.png",
+      "bounds": [
+        [
+          19.923072231,
+          -155.325899147
+        ],
+        [
+          20.268620408,
+          -154.957949206
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Hawaii"
+    },
+    {
+      "file": "hawaii-detail-0-1.png",
+      "bounds": [
+        [
+          19.576767061,
+          -156.061799027
+        ],
+        [
+          19.923072231,
+          -155.693849087
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Hawaii"
+    },
+    {
+      "file": "hawaii-detail-1-1.png",
+      "bounds": [
+        [
+          19.576767061,
+          -155.693849087
+        ],
+        [
+          19.923072231,
+          -155.325899147
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Hawaii"
+    },
+    {
+      "file": "hawaii-detail-2-1.png",
+      "bounds": [
+        [
+          19.576767061,
+          -155.325899147
+        ],
+        [
+          19.923072231,
+          -154.957949206
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Hawaii"
+    },
+    {
+      "file": "hawaii-detail-3-1.png",
+      "bounds": [
+        [
+          19.576767061,
+          -154.957949206
+        ],
+        [
+          19.923072231,
+          -154.806672912
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Hawaii"
+    },
+    {
+      "file": "hawaii-detail-0-2.png",
+      "bounds": [
+        [
+          19.229715918,
+          -156.061799027
+        ],
+        [
+          19.576767061,
+          -155.693849087
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Hawaii"
+    },
+    {
+      "file": "hawaii-detail-1-2.png",
+      "bounds": [
+        [
+          19.229715918,
+          -155.693849087
+        ],
+        [
+          19.576767061,
+          -155.325899147
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Hawaii"
+    },
+    {
+      "file": "hawaii-detail-2-2.png",
+      "bounds": [
+        [
+          19.229715918,
+          -155.325899147
+        ],
+        [
+          19.576767061,
+          -154.957949206
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Hawaii"
+    },
+    {
+      "file": "hawaii-detail-3-2.png",
+      "bounds": [
+        [
+          19.229715918,
+          -154.957949206
+        ],
+        [
+          19.576767061,
+          -154.806672912
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Hawaii"
+    },
+    {
+      "file": "hawaii-detail-0-3.png",
+      "bounds": [
+        [
+          18.910486667,
+          -156.061799027
+        ],
+        [
+          19.229715918,
+          -155.693849087
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Hawaii"
+    },
+    {
+      "file": "hawaii-detail-1-3.png",
+      "bounds": [
+        [
+          18.910486667,
+          -155.693849087
+        ],
+        [
+          19.229715918,
+          -155.325899147
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Hawaii"
+    },
+    {
+      "file": "kauai-overview-0-0.png",
+      "bounds": [
+        [
+          21.866629294,
+          -159.788729478
+        ],
+        [
+          22.23430757,
+          -159.290703485
+        ]
+      ],
+      "level": "overview",
+      "year": 2010,
+      "island": "Kauai"
+    },
+    {
+      "file": "kauai-detail-0-0.png",
+      "bounds": [
+        [
+          21.891637638,
+          -159.788370152
+        ],
+        [
+          22.232644519,
+          -159.420420212
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Kauai"
+    },
+    {
+      "file": "kauai-detail-1-0.png",
+      "bounds": [
+        [
+          21.891637638,
+          -159.420420212
+        ],
+        [
+          22.232644519,
+          -159.292140789
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Kauai"
+    },
+    {
+      "file": "kauai-detail-0-1.png",
+      "bounds": [
+        [
+          21.868296653,
+          -159.788370152
+        ],
+        [
+          21.891637638,
+          -159.420420212
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Kauai"
+    },
+    {
+      "file": "kauai-detail-1-1.png",
+      "bounds": [
+        [
+          21.868296653,
+          -159.420420212
+        ],
+        [
+          21.891637638,
+          -159.292140789
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Kauai"
+    },
+    {
+      "file": "lanai-overview-0-0.png",
+      "bounds": [
+        [
+          20.73173964,
+          -157.063600232
+        ],
+        [
+          20.929213057,
+          -156.80488543
+        ]
+      ],
+      "level": "overview",
+      "year": 2011,
+      "island": "Lanai"
+    },
+    {
+      "file": "lanai-detail-0-0.png",
+      "bounds": [
+        [
+          20.73173964,
+          -157.062522254
+        ],
+        [
+          20.929213057,
+          -156.805244756
+        ]
+      ],
+      "level": "detail",
+      "year": 2011,
+      "island": "Lanai"
+    },
+    {
+      "file": "molokai-overview-0-0.png",
+      "bounds": [
+        [
+          21.045962755,
+          -157.311535251
+        ],
+        [
+          21.224935148,
+          -156.70786738
+        ]
+      ],
+      "level": "overview",
+      "year": 2010,
+      "island": "Molokai"
+    },
+    {
+      "file": "molokai-detail-0-0.png",
+      "bounds": [
+        [
+          21.045962755,
+          -157.311175924
+        ],
+        [
+          21.224265243,
+          -156.943225984
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Molokai"
+    },
+    {
+      "file": "molokai-detail-1-0.png",
+      "bounds": [
+        [
+          21.045962755,
+          -156.943225984
+        ],
+        [
+          21.224265243,
+          -156.70966401
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Molokai"
+    },
+    {
+      "file": "maui-overview-0-0.png",
+      "bounds": [
+        [
+          20.574382468,
+          -156.699243553
+        ],
+        [
+          21.03187712,
+          -155.976998064
+        ]
+      ],
+      "level": "overview",
+      "year": 2010,
+      "island": "Maui"
+    },
+    {
+      "file": "maui-detail-0-0.png",
+      "bounds": [
+        [
+          20.687373349,
+          -156.697446922
+        ],
+        [
+          21.031206342,
+          -156.329496982
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Maui"
+    },
+    {
+      "file": "maui-detail-1-0.png",
+      "bounds": [
+        [
+          20.687373349,
+          -156.329496982
+        ],
+        [
+          21.031206342,
+          -155.978794695
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Maui"
+    },
+    {
+      "file": "maui-detail-0-1.png",
+      "bounds": [
+        [
+          20.574382468,
+          -156.697446922
+        ],
+        [
+          20.687373349,
+          -156.329496982
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Maui"
+    },
+    {
+      "file": "maui-detail-1-1.png",
+      "bounds": [
+        [
+          20.574382468,
+          -156.329496982
+        ],
+        [
+          20.687373349,
+          -155.978794695
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Maui"
+    },
+    {
+      "file": "oahu-overview-0-0.png",
+      "bounds": [
+        [
+          21.253068408,
+          -158.281715757
+        ],
+        [
+          21.712481427,
+          -157.647864493
+        ]
+      ],
+      "level": "overview",
+      "year": 2011,
+      "island": "Oahu"
+    },
+    {
+      "file": "oahu-detail-0-0.png",
+      "bounds": [
+        [
+          21.370232435,
+          -158.281356431
+        ],
+        [
+          21.712481427,
+          -157.913406491
+        ]
+      ],
+      "level": "detail",
+      "year": 2011,
+      "island": "Oahu"
+    },
+    {
+      "file": "oahu-detail-1-0.png",
+      "bounds": [
+        [
+          21.370232435,
+          -157.913406491
+        ],
+        [
+          21.712481427,
+          -157.648583145
+        ]
+      ],
+      "level": "detail",
+      "year": 2011,
+      "island": "Oahu"
+    },
+    {
+      "file": "oahu-detail-0-1.png",
+      "bounds": [
+        [
+          21.254407953,
+          -158.281356431
+        ],
+        [
+          21.370232435,
+          -157.913406491
+        ]
+      ],
+      "level": "detail",
+      "year": 2011,
+      "island": "Oahu"
+    },
+    {
+      "file": "oahu-detail-1-1.png",
+      "bounds": [
+        [
+          21.254407953,
+          -157.913406491
+        ],
+        [
+          21.370232435,
+          -157.648583145
+        ]
+      ],
+      "level": "detail",
+      "year": 2011,
+      "island": "Oahu"
+    },
+    {
+      "file": "niihau-overview-0-0.png",
+      "bounds": [
+        [
+          21.776563008,
+          -160.247948251
+        ],
+        [
+          22.02860539,
+          -160.04744428
+        ]
+      ],
+      "level": "overview",
+      "year": 2010,
+      "island": "Niihau"
+    },
+    {
+      "file": "niihau-detail-0-0.png",
+      "bounds": [
+        [
+          21.778231417,
+          -160.247229599
+        ],
+        [
+          22.02860539,
+          -160.04924091
+        ]
+      ],
+      "level": "detail",
+      "year": 2010,
+      "island": "Niihau"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+/* Standalone layout for the prototype, which normally expects utility CSS. */
+body {
+  margin: 0;
+  color: #182430;
+  font: 16px/1.4 system-ui, sans-serif;
+  background: #f8fafc;
+}
+
+main { max-width: 1200px; margin: auto; padding: 16px; }
+main section.grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 16px; }
+.h-\[600px\] { height: 600px; }
+.h-full { height: 100%; }
+.w-full { width: 100%; }
+aside { padding: 16px; background: white; }
+
+@media (max-width: 760px) {
+  main section.grid { grid-template-columns: minmax(0, 1fr); }
+}

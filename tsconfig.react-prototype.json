@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "typeRoots": ["./tooling/react-prototype/node_modules/@types"],
+    "types": ["node", "react", "react-dom"],
+    "paths": {
+      "next/*": ["./tooling/react-prototype/node_modules/next/*"],
+      "react": ["./tooling/react-prototype/node_modules/@types/react"],
+      "react/jsx-runtime": ["./tooling/react-prototype/node_modules/@types/react/jsx-runtime"],
+      "react-leaflet": ["./tooling/react-prototype/node_modules/react-leaflet/lib/index.d.ts"],
+      "leaflet": ["./tooling/react-prototype/node_modules/@types/leaflet"],
+      "geojson": ["./tooling/react-prototype/node_modules/@types/geojson"]
+    }
+  },
+  "include": [
+    "app/map/page.tsx",
+    "components/DataDrivenMap.tsx",
+    "tooling/react-prototype/preview/**/*.ts",
+    "tooling/react-prototype/preview/**/*.tsx"
+  ]
+}

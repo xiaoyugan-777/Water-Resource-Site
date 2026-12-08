@@ -11,11 +11,11 @@ import {
 import type {
   Feature,
   FeatureCollection,
-  GeoJsonProperties,
-  Geometry,
+  MultiPolygon,
+  Polygon as PolygonGeometry,
 } from "geojson";
-import type { Layer } from "leaflet";
-import L from "leaflet";
+import { Polygon } from "leaflet";
+import type { LatLngTuple, Layer, StyleFunction } from "leaflet";
 
 type BusinessRecord = {
   geoid: string;
@@ -26,16 +26,17 @@ type BusinessRecord = {
   description: string;
 };
 
-type BoundaryProperties = GeoJsonProperties & {
+type BoundaryProperties = {
   GEOID: string;
   NAME: string;
   businessData?: BusinessRecord;
 };
 
-type BoundaryFeature = Feature<Geometry, BoundaryProperties>;
-type BoundaryFeatureCollection = FeatureCollection<Geometry, BoundaryProperties>;
+type BoundaryGeometry = PolygonGeometry | MultiPolygon;
+type BoundaryFeature = Feature<BoundaryGeometry, BoundaryProperties>;
+type BoundaryFeatureCollection = FeatureCollection<BoundaryGeometry, BoundaryProperties>;
 
-const mapCenter: [number, number] = [37.7749, -122.4194];
+const mapCenter: LatLngTuple = [37.7749, -122.4194];
 
 function getRiskFillColor(riskScore?: number) {
   if (riskScore === undefined) {
@@ -64,7 +65,7 @@ export default function DataDrivenMap() {
   const [selectedFeature, setSelectedFeature] = useState<BoundaryFeature | null>(
     null,
   );
-  const [selectedCenter, setSelectedCenter] = useState<[number, number] | null>(
+  const [selectedCenter, setSelectedCenter] = useState<LatLngTuple | null>(
     null,
   );
   const [loading, setLoading] = useState(true);
@@ -125,6 +126,16 @@ export default function DataDrivenMap() {
 
   const selectedBusinessData = selectedFeature?.properties.businessData;
   const selectedGeoid = selectedFeature?.properties.GEOID ?? null;
+
+  const boundaryStyle: StyleFunction<BoundaryProperties> = (feature) => {
+    const isSelected = feature !== undefined && feature.properties.GEOID === selectedGeoid;
+    return {
+      color: isSelected ? "#0f172a" : "#ffffff",
+      weight: isSelected ? 3 : 1.5,
+      fillColor: getRiskFillColor(feature?.properties.businessData?.riskScore),
+      fillOpacity: isSelected ? 0.9 : 0.72,
+    };
+  };
 
   useEffect(() => {
     selectedGeoidRef.current = selectedGeoid;
@@ -250,31 +261,16 @@ export default function DataDrivenMap() {
             {/* GeoJSON boundary layer */}
             <GeoJSON
               data={features}
-              style={(feature) => {
-                const typedFeature = feature as BoundaryFeature;
-                const isSelected =
-                  typedFeature.properties.GEOID === selectedGeoid;
-
-                return {
-                  color: isSelected ? "#0f172a" : "#ffffff",
-                  weight: isSelected ? 3 : 1.5,
-                  fillColor: getRiskFillColor(
-                    typedFeature.properties.businessData?.riskScore,
-                  ),
-                  fillOpacity: isSelected ? 0.9 : 0.72,
-                };
-              }}
-              onEachFeature={(feature, layer) => {
-                const typedFeature = feature as BoundaryFeature;
-                const pathLayer = layer as L.Path;
-
-                layer.bindTooltip(typedFeature.properties.NAME, {
+              style={boundaryStyle}
+              onEachFeature={(feature: BoundaryFeature, layer: Layer) => {
+                if (!(layer instanceof Polygon)) return;
+                layer.bindTooltip(feature.properties.NAME, {
                   sticky: true,
                 });
 
                 layer.on({
                   mouseover: () => {
-                    pathLayer.setStyle({
+                    layer.setStyle({
                       weight: 3,
                       color: "#0f172a",
                       fillOpacity: 0.9,
@@ -282,10 +278,10 @@ export default function DataDrivenMap() {
                   },
                   mouseout: () => {
                     const isSelected =
-                      typedFeature.properties.GEOID ===
+                      feature.properties.GEOID ===
                       selectedGeoidRef.current;
 
-                    pathLayer.setStyle({
+                    layer.setStyle({
                       weight: isSelected ? 3 : 1.5,
                       color: isSelected ? "#0f172a" : "#ffffff",
                       fillOpacity: isSelected ? 0.9 : 0.72,
@@ -295,18 +291,10 @@ export default function DataDrivenMap() {
                     // Click event:
                     // Persist the selected region in React state so both the
                     // popup and sidebar stay in sync with the clicked polygon.
-                    setSelectedFeature(typedFeature);
-                    selectedGeoidRef.current = typedFeature.properties.GEOID;
-
-                    const layerWithBounds = layer as Layer & {
-                      getBounds?: () => { getCenter: () => L.LatLng };
-                    };
-                    const bounds = layerWithBounds.getBounds?.();
-                    const center = bounds?.getCenter().wrap();
-
-                    if (center) {
-                      setSelectedCenter([center.lat, center.lng]);
-                    }
+                    setSelectedFeature(feature);
+                    selectedGeoidRef.current = feature.properties.GEOID;
+                    const center = layer.getBounds().getCenter().wrap();
+                    setSelectedCenter([center.lat, center.lng]);
                   },
                 });
               }}
