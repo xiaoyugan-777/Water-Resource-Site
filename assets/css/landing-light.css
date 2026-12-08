@@ -344,14 +344,14 @@ html[data-landing-theme="light"] .landing-home .landing-contact-form textarea:fo
   box-shadow: 0 0 0 1px #496652;
 }
 
-html[data-landing-theme="light"] .landing-home .landing-contact-form button {
+html[data-landing-theme="light"] .landing-home .landing-contact-form > button {
   color: #fff;
   border-color: #3d5848;
   background: #3d5848;
 }
 
-html[data-landing-theme="light"] .landing-home .landing-contact-form button:hover,
-html[data-landing-theme="light"] .landing-home .landing-contact-form button:focus-visible {
+html[data-landing-theme="light"] .landing-home .landing-contact-form > button:hover,
+html[data-landing-theme="light"] .landing-home .landing-contact-form > button:focus-visible {
   background: #2c4536;
 }
 
@@ -404,11 +404,11 @@ html[data-landing-theme="light"] .landing-home .landing-hero-footer {
   border-top-color: rgba(255, 255, 255, .28);
 }
 html[data-landing-theme="light"] .landing-home .landing-button-primary,
-html[data-landing-theme="light"] .landing-home .landing-contact-form button {
+html[data-landing-theme="light"] .landing-home .landing-contact-form > button {
   color: #fff; border-color: #146b91; background: #146b91;
 }
 html[data-landing-theme="light"] .landing-home .landing-button-primary:hover,
-html[data-landing-theme="light"] .landing-home .landing-contact-form button:hover { background: #0d526f; }
+html[data-landing-theme="light"] .landing-home .landing-contact-form > button:hover { background: #0d526f; }
 html[data-landing-theme="light"] .landing-home .landing-button-secondary {
   color: #fff; border-color: rgba(255, 255, 255, .65); background: rgba(30, 39, 49, .28);
 }
@@ -464,15 +464,15 @@ html[data-landing-theme="light"] .landing-home .landing-contact-form textarea:fo
 
 /* Warm, readable interactive surfaces in light mode. */
 html[data-landing-theme="light"] .landing-home .landing-button-primary,
-html[data-landing-theme="light"] .landing-home .landing-contact-form button {
+html[data-landing-theme="light"] .landing-home .landing-contact-form > button {
   color: #292e32;
   border-color: #e9b66f;
   background: #e9b66f;
 }
 html[data-landing-theme="light"] .landing-home .landing-button-primary:hover,
 html[data-landing-theme="light"] .landing-home .landing-button-primary:focus-visible,
-html[data-landing-theme="light"] .landing-home .landing-contact-form button:hover,
-html[data-landing-theme="light"] .landing-home .landing-contact-form button:focus-visible {
+html[data-landing-theme="light"] .landing-home .landing-contact-form > button:hover,
+html[data-landing-theme="light"] .landing-home .landing-contact-form > button:focus-visible {
   color: #24282c;
   border-color: #f2c98d;
   background: #f2c98d;
@@ -598,7 +598,7 @@ html[data-landing-theme="light"] .landing-home .hero-map {
 }
 html[data-landing-theme="light"] .landing-home .landing-button-primary,
 html[data-landing-theme="light"] .landing-home .landing-signup button,
-html[data-landing-theme="light"] .landing-home .landing-contact-form button {
+html[data-landing-theme="light"] .landing-home .landing-contact-form > button {
   color: #fff;
   border-color: #111;
   border-radius: 999px;
@@ -607,7 +607,7 @@ html[data-landing-theme="light"] .landing-home .landing-contact-form button {
 html[data-landing-theme="light"] .landing-home .landing-button-primary:hover,
 html[data-landing-theme="light"] .landing-home .landing-button-primary:focus-visible,
 html[data-landing-theme="light"] .landing-home .landing-signup button:hover,
-html[data-landing-theme="light"] .landing-home .landing-contact-form button:hover { color: #fff; border-color: #333; background: #333; }
+html[data-landing-theme="light"] .landing-home .landing-contact-form > button:hover { color: #fff; border-color: #333; background: #333; }
 html[data-landing-theme="light"] .landing-home .landing-button-secondary {
   color: #111;
   border-color: #111;

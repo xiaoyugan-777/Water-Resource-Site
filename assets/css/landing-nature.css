@@ -283,8 +283,8 @@ html[data-landing-theme] body.nature-landing .landing-contact-form input::placeh
 html[data-landing-theme] body.nature-landing .landing-contact-form textarea::placeholder { color:#6a8090; }
 html[data-landing-theme] body.nature-landing .landing-contact-form input:focus,
 html[data-landing-theme] body.nature-landing .landing-contact-form textarea:focus { border-color:#287fae; box-shadow:0 0 0 3px #287fae20; outline:none; }
-html[data-landing-theme] body.nature-landing .landing-contact-form button { background:#2179ac; color:#fff; border-color:#2179ac; }
-html[data-landing-theme] body.nature-landing .landing-contact-form button:hover { background:#185f8a; border-color:#185f8a; }
+html[data-landing-theme] body.nature-landing .landing-contact-form > button { background:#2179ac; color:#fff; border-color:#2179ac; }
+html[data-landing-theme] body.nature-landing .landing-contact-form > button:hover { background:#185f8a; border-color:#185f8a; }
 html[data-landing-theme] body.nature-landing .landing-contact-form .landing-contact-status { color:#216c99; }
 html[data-landing-theme] body.nature-landing .landing-contact-footer { background:#edf4fa; border-color:#dbe5ed; }
 
@@ -957,6 +957,83 @@ html[data-landing-theme] body.nature-landing .landing-topics {
  }
 }
 
+/* Keep the supporting organizations visible directly below the hero. */
+body.landing-home.nature-landing .landing-support {
+  padding: 16px clamp(24px, 4vw, 48px);
+  background: #fff;
+  color: #20394b;
+}
+body.landing-home.nature-landing .landing-support-inner,
+body.landing-home.nature-landing .landing-support-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+body.landing-home.nature-landing .landing-support-inner {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+body.landing-home.nature-landing .landing-support h2 {
+  margin: 0;
+  color: inherit;
+  font: 400 13px / 1.4 "Fira Sans", sans-serif;
+}
+body.landing-home.nature-landing .landing-support-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 15px / 1.4 "Fira Sans", sans-serif;
+}
+body.landing-home.nature-landing .landing-support-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.landing-home.nature-landing .landing-support-list img {
+  flex: none;
+  object-fit: contain;
+}
+
+/* The introduction uses the same neutral card treatment as the toolkit. */
+body.landing-home.nature-landing .landing-nbs-intro {
+  padding: 16px 28px 0;
+}
+body.landing-home.nature-landing .landing-nbs-intro-inner {
+  display: grid;
+  gap: clamp(16px, 4vw, 56px);
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: clamp(24px, 3.5vw, 48px);
+  background: #f4f5f6;
+  color: #555;
+  font-family: "Fira Sans", sans-serif;
+  letter-spacing: normal;
+}
+body.landing-home.nature-landing .landing-nbs-intro h2 {
+  margin: 0;
+  font: 300 clamp(26px, 2.3vw, 38px) / 1.25 "Fira Sans", sans-serif;
+  color: inherit;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+body.landing-home.nature-landing .landing-nbs-intro-copy {
+  display: grid;
+  gap: 12px;
+  max-width: 65ch;
+  font: 400 clamp(16px, 1.2vw, 18px) / 1.55 "Fira Sans", sans-serif;
+}
+body.landing-home.nature-landing .landing-nbs-intro-copy p { margin: 0; }
+@media (min-width: 761px) {
+  body.landing-home.nature-landing .landing-nbs-intro-inner {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+}
+@media (max-width: 640px) {
+  body.landing-home.nature-landing .landing-nbs-intro { padding-inline: 20px; }
+}
+
 /* Remove inherited vertical centering and use the available desktop width. */
 html[data-landing-theme] body.nature-landing #topics {
   width:100%; max-width:none; min-width:0; min-height:0;
@@ -987,6 +1064,13 @@ html[data-landing-theme] body.nature-landing #topics button {
 html[data-landing-theme] body.nature-landing #topics h2,
 html[data-landing-theme] body.nature-landing #topics .topic-card strong { font-weight:400; letter-spacing:-.035em; }
 html[data-landing-theme] body.nature-landing #topics .topic-description { font-weight:400; }
+html[data-landing-theme] body.nature-landing #topics .landing-topics-label {
+  margin: 0;
+  color: #555;
+  font: 400 13px / 1.4 "Fira Sans", sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
 
 /* Three core toolkit entrances, with real page previews. */
 html[data-landing-theme] body.nature-landing #topics { padding:40px 28px 48px; gap:28px; }

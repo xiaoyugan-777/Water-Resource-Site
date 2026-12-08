@@ -56,7 +56,7 @@ Use this section to record what was completed each week.
 - CSS
 - TypeScript
 
-The deployed site has no runtime framework or server dependency. TypeScript source files are compiled to browser-ready JavaScript before deployment.
+The site is static and has no runtime framework. TypeScript source files are compiled to browser-ready JavaScript before deployment. On Vercel, the contact form also uses a standalone serverless function.
 
 ## Development
 
@@ -72,9 +72,9 @@ python3 -m venv .venv
 The maintained browser source lives in `src/`. Compiled files are written to `assets/js/` so the existing static HTML pages and GitHub Pages deployment continue to use the same script URLs.
 
 ```bash
-npm run typecheck  # Check the static site and React prototype without emitting files
+npm run typecheck  # Check the static site, contact endpoint, and React prototype
 npm run build      # Compile src/*.ts to assets/js/*.js
-npm test           # Run TypeScript checks and the Python test suite
+npm test           # Run TypeScript checks and the contact and Python test suites
 npm run check      # Type-check, build, and run all tests
 ```
 
@@ -83,6 +83,14 @@ After changing a static-site TypeScript file in `src/`, run `npm run build` and 
 The shared `src/landing-theme-init.ts` script is loaded from the document head, before the page renders, so the saved light theme is restored without waiting for the main script.
 
 The React map prototype (`app/map/page.tsx` and `components/DataDrivenMap.tsx`) is checked through `tsconfig.react-prototype.json` with its own locked dependencies under `tooling/react-prototype/`. It does not emit JavaScript or participate in static-site deployment. Use `npm run typecheck:prototype` to check it alone, or `npm run typecheck:static` to check only `src/`.
+
+### Enable the contact form on Vercel
+
+The **Join us** form posts to `/api/contact`. The function sends a plain-text notification through [Resend](https://resend.com/docs/api-reference/emails/send-email), with the visitor’s email as the reply-to address. It does not maintain a mailing list. Until the function is configured, visitors can copy the address using **or email us**. Static-only hosts do not run the function.
+
+1. [Verify a sender domain](https://resend.com/docs/dashboard/domains/introduction) in the Resend account approved for the site and create an API key with sending access.
+2. In the Vercel project’s [environment settings](https://vercel.com/docs/environment-variables), set `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (an address on the verified domain), and `CONTACT_TO_EMAIL` (the new mailbox designated for submissions). Keep the API key server-side. Do not add it to HTML or commit it.
+3. Redeploy after saving the settings. To verify delivery, submit a test from an authorized deployment and confirm that it arrives in the configured mailbox. `npm run test:contact` tests the function with a simulated provider and sends no real email.
 
 ### Preview the React map locally
 

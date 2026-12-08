@@ -4,13 +4,15 @@
   "private": true,
   "description": "Static Hawaiʻi nature-based solutions resource hub",
   "scripts": {
-    "typecheck": "npm run typecheck:static && npm run typecheck:prototype",
+    "typecheck": "npm run typecheck:static && npm run typecheck:contact && npm run typecheck:prototype",
     "typecheck:static": "tsc --noEmit",
+    "typecheck:contact": "tsc -p tsconfig.contact.json",
     "typecheck:prototype": "tsc -p tsconfig.react-prototype.json && tsc -p tooling/react-prototype/tsconfig.preview.json --noEmit",
     "preview:prototype": "node tooling/react-prototype/node_modules/typescript/bin/tsc -p tooling/react-prototype/tsconfig.preview.json && node tooling/react-prototype/.preview-build/preview.mjs",
     "build": "tsc",
-    "test": "npm run typecheck && sh scripts/run-tests.sh",
-    "check": "npm run typecheck && npm run build && sh scripts/run-tests.sh"
+    "test:contact": "node --test tests/contact.test.mjs",
+    "test": "npm run typecheck && npm run test:contact && sh scripts/run-tests.sh",
+    "check": "npm run typecheck && npm run build && npm run test:contact && sh scripts/run-tests.sh"
   },
   "devDependencies": {
     "@types/leaflet": "1.9.23",

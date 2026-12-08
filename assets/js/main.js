@@ -41,7 +41,6 @@ const exploreMenu = document.querySelector("[data-explore-menu]");
 const partnersToggle = document.querySelector("[data-partners-toggle]");
 const partnersSubmenu = document.querySelector("[data-partners-submenu]");
 const impactExplorer = document.querySelector("[data-impact-explorer]");
-const landingContactForm = document.querySelector(".landing-contact-form");
 document.querySelectorAll("[data-start-here]").forEach((link) => {
     link.addEventListener("keydown", (event) => {
         if (event.key === " " || event.key === "Spacebar" || event.code === "Space") {
@@ -80,11 +79,86 @@ if (landingThemeToggle) {
         syncThemeToggle();
     });
 }
-landingContactForm?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const status = landingContactForm.querySelector(".landing-contact-status");
-    status.hidden = false;
-    status.textContent = "Online submissions are not available yet. Please email koleson@hawaii.edu.";
+document.querySelectorAll(".landing-contact-form").forEach((form) => {
+    const status = form.querySelector(".landing-contact-status");
+    const button = form.querySelector('button[type="submit"]');
+    const email = form.querySelector("[data-contact-email]");
+    const emailHint = form.querySelector("[data-contact-email-hint]");
+    const copyButton = form.querySelector("[data-contact-copy]");
+    const copyStatus = form.querySelector("[data-contact-copy-status]");
+    if (email && emailHint && copyButton && copyStatus) {
+        const copyGroup = copyButton.closest(".landing-contact-email");
+        if (copyGroup)
+            copyGroup.hidden = false;
+        const alignHint = () => {
+            const left = copyButton.getBoundingClientRect().left;
+            const right = left + emailHint.offsetWidth;
+            const offset = Math.min(0, document.documentElement.clientWidth - 12 - right);
+            emailHint.style.setProperty("--contact-hint-offset", `${offset}px`);
+        };
+        copyButton.addEventListener("pointerenter", alignHint);
+        copyButton.addEventListener("focus", alignHint);
+        copyButton.addEventListener("click", async () => {
+            alignHint();
+            copyStatus.textContent = "";
+            emailHint.classList.remove("is-copy-failed");
+            try {
+                await navigator.clipboard.writeText(email.textContent?.trim() ?? "");
+                copyStatus.textContent = "Email copied.";
+            }
+            catch {
+                emailHint.classList.add("is-copy-failed");
+                const selection = window.getSelection();
+                if (selection) {
+                    const range = document.createRange();
+                    range.selectNodeContents(email);
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+                }
+                copyStatus.textContent = "Automatic copying is unavailable. You can copy the address manually.";
+            }
+        });
+    }
+    if (!status || !button)
+        return;
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (button.disabled)
+            return;
+        const label = button.textContent;
+        const payload = Object.fromEntries(new FormData(form));
+        button.disabled = true;
+        button.textContent = "Sending…";
+        status.hidden = false;
+        status.textContent = "Sending your message…";
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+                signal: AbortSignal.timeout(15000),
+            });
+            if (response.status === 400 || response.status === 413) {
+                status.textContent = "Please check your details and shorten your message if needed.";
+                return;
+            }
+            if (!response.ok)
+                throw new Error("Contact submission was not accepted");
+            const result = await response.json();
+            if (!result || typeof result !== "object" || !("ok" in result) || result.ok !== true) {
+                throw new Error("Contact submission was not confirmed");
+            }
+            form.reset();
+            status.textContent = "Thanks for reaching out. Your message was sent.";
+        }
+        catch {
+            status.textContent = "We couldn’t confirm your message was sent. Please try again, or select ‘or email us’ to copy the address.";
+        }
+        finally {
+            button.disabled = false;
+            button.textContent = label;
+        }
+    });
 });
 if (impactExplorer) {
     const impactInfo = impactExplorer.querySelector(".impact-info");

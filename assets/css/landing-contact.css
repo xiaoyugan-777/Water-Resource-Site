@@ -1,41 +1,124 @@
-/* Compact landing contact/footer instead of a full-screen final page. */
-html[data-landing-theme] .nature-landing #contact {
-  display:block; min-height:0; height:auto; padding:0;
-  background:#edf0f3; border-top:1px solid #d5dde3;
+/* Compact shared community form. The site footer has its own styles. */
+body .landing-contact-page.community-contact {
+  display: block;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
 }
-html[data-landing-theme] .nature-landing #contact .landing-contact-main {
-  display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
-  align-items:center; gap:64px; width:min(1100px,calc(100% - 64px));
-  min-height:0; margin:0 auto; padding:52px 0;
+
+html[data-landing-theme] body .landing-contact-page.community-contact {
+  background: #f5f9fd;
+  color: #20394b;
+  border-top-color: #dbe5ed;
 }
-html[data-landing-theme] .nature-landing #contact .landing-contact-copy { padding:0; }
-html[data-landing-theme] .nature-landing #contact .landing-section-kicker { font-size:12px; margin:0 0 18px; }
-html[data-landing-theme] .nature-landing #contact .landing-contact-copy h2 {
-  font-size:34px; font-weight:400; line-height:1.2; letter-spacing:-.03em; margin:0 0 16px;
+
+html[data-landing-theme="light"] body .landing-contact-page.community-contact {
+  background: #edf0f3;
+  border-top-color: #d5dde3;
 }
-html[data-landing-theme] .nature-landing #contact .landing-contact-copy h2 br { display:none; }
-html[data-landing-theme] .nature-landing #contact .landing-contact-copy > p:last-child { font-size:16px; line-height:1.65; max-width:370px; margin:0; }
-html[data-landing-theme] .nature-landing #contact .landing-contact-form { gap:16px 18px; padding:0; }
-html[data-landing-theme] .nature-landing #contact .landing-contact-form label { font-size:14px; font-weight:400; margin-bottom:7px; }
-html[data-landing-theme] .nature-landing #contact .landing-contact-form input {
-  min-height:0; height:42px; padding:10px 12px; font-size:15px; border-radius:2px;
+
+.community-contact .landing-contact-main {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 36px;
+  width: min(1100px, calc(100% - 64px));
+  min-height: 0;
+  margin: 0 auto;
+  padding: 32px 0;
 }
-html[data-landing-theme] .nature-landing #contact .landing-contact-form textarea {
-  min-height:88px; height:88px; padding:10px 12px; font-size:15px; border-radius:2px;
+
+.community-contact .landing-contact-copy { padding: 0; }
+
+.community-contact .landing-contact-copy h2 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 2.5vw, 30px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -.025em;
 }
-html[data-landing-theme] .nature-landing #contact .landing-contact-form button {
-  min-height:42px; padding:11px 24px; width:auto; font-size:13px; border-radius:20px; box-shadow:none;
+
+.community-contact .landing-contact-copy h2 br { display: none; }
+
+.community-contact .landing-contact-copy > p:last-child {
+  max-width: 370px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
 }
-html[data-landing-theme] .nature-landing #contact .landing-contact-form > p { font-size:12px; margin:0; line-height:1.5; }
-html[data-landing-theme] .nature-landing #contact .landing-contact-footer {
-  min-height:0; padding:20px max(32px,calc((100% - 1100px)/2));
-  border-top:1px solid #ccd6de; background:#edf0f3; gap:24px;
+
+.community-contact .landing-contact-form { gap: 10px 14px; padding: 0; }
+.community-contact .landing-contact-field { gap: 4px; }
+.community-contact .landing-contact-form label { margin: 0; font-size: 14px; font-weight: 400; }
+
+.community-contact .landing-contact-form input,
+.community-contact .landing-contact-form textarea {
+  box-sizing: border-box;
+  padding: 6px 12px;
+  border-radius: 2px;
+  font-size: 16px;
+  line-height: 20px;
 }
-html[data-landing-theme] .nature-landing #contact .landing-footer-brand .landing-brand-logo { width:38px; height:38px; }
-html[data-landing-theme] .nature-landing #contact .landing-footer-brand-copy strong { font-size:15px; }
-html[data-landing-theme] .nature-landing #contact .landing-footer-links { gap:22px; }
-html[data-landing-theme] .nature-landing #contact .landing-footer-links a { font-size:12px; }
-@media(max-width:700px) {
- html[data-landing-theme] .nature-landing #contact .landing-contact-main { grid-template-columns:1fr; width:calc(100% - 48px); gap:28px; padding:36px 0; }
- html[data-landing-theme] .nature-landing #contact .landing-contact-footer { padding:20px 24px; flex-wrap:wrap; }
+
+.community-contact .landing-contact-form input { height: 44px; min-height: 44px; }
+.community-contact .landing-contact-form textarea { height: auto; min-height: 0; }
+
+.community-contact .landing-contact-form > button {
+  width: auto;
+  min-height: 44px;
+  padding: 9px 24px;
+  border-radius: 22px;
+  box-shadow: none;
+  font-size: 13px;
+}
+
+.community-contact .landing-contact-form > p { margin: 0; font-size: 12px; line-height: 1.5; }
+
+/* Keep the homepage palette on inner pages, including the standalone maps. */
+html[data-landing-theme] body .community-contact :is(.landing-contact-copy h2, .landing-contact-form label) {
+  color: #20394b;
+}
+
+html[data-landing-theme] body .community-contact :is(.landing-contact-copy > p, .landing-contact-form > p) {
+  color: #647b8c;
+}
+
+html[data-landing-theme] body .community-contact :is(.landing-contact-form > p a, .landing-contact-form .landing-contact-status) {
+  color: #216c99;
+}
+
+html[data-landing-theme] body .community-contact .landing-contact-form :is(input, textarea) {
+  color: #20394b;
+  background: #fff;
+  border-color: #bdcfdd;
+}
+
+html[data-landing-theme] body .community-contact .landing-contact-form :is(input, textarea)::placeholder {
+  color: #6a8090;
+}
+
+html[data-landing-theme] body .community-contact .landing-contact-form :is(input, textarea):focus {
+  border-color: #287fae;
+  box-shadow: 0 0 0 3px #287fae20;
+}
+
+html[data-landing-theme] body .community-contact .landing-contact-form > button {
+  color: #fff;
+  background: #2179ac;
+  border-color: #2179ac;
+}
+
+html[data-landing-theme] body .community-contact .landing-contact-form > button:hover {
+  background: #185f8a;
+  border-color: #185f8a;
+}
+
+@media (max-width: 700px) {
+  .community-contact .landing-contact-main {
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100% - 48px);
+    gap: 16px;
+    padding-block: 24px;
+  }
 }

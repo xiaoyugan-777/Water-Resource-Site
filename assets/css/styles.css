@@ -5381,7 +5381,7 @@ body,
   color: rgba(220, 231, 220, 0.42);
 }
 
-.landing-contact-form button {
+.landing-contact-form > button {
   grid-column: 1 / -1;
   justify-self: start;
   display: inline-flex;
@@ -5401,8 +5401,8 @@ body,
   text-transform: uppercase;
 }
 
-.landing-contact-form button:hover,
-.landing-contact-form button:focus-visible {
+.landing-contact-form > button:hover,
+.landing-contact-form > button:focus-visible {
   border-color: #c7f190;
   background: #c7f190;
   outline: none;
@@ -5424,6 +5424,47 @@ body,
 .landing-contact-form .landing-contact-status[hidden] {
   display: none;
 }
+
+.landing-contact-email-trigger {
+  display: inline-block;
+  position: relative;
+}
+.landing-contact-email [data-contact-copy] {
+  display: inline-block;
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.landing-contact-email-hint {
+  position: absolute;
+  left: var(--contact-hint-offset, 0px);
+  top: 100%;
+  z-index: 2;
+  visibility: hidden;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 6px 10px;
+  border: 1px solid #cbd9e2;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #314b5e;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.landing-contact-email-trigger:hover .landing-contact-email-hint,
+.landing-contact-email [data-contact-copy]:focus-visible + .landing-contact-email-hint,
+.landing-contact-email-hint.is-copy-failed { visibility: visible; }
 
 .landing-contact-form > p a {
   color: #a9bfaa;
@@ -5609,7 +5650,7 @@ body,
     min-height: 88px;
   }
 
-  .landing-contact-form button {
+  .landing-contact-form > button {
     width: 100%;
     min-height: 52px;
   }
@@ -6744,7 +6785,7 @@ html[data-landing-theme="light"] body:not(.landing-home) .landing-contact-form t
   color: #242b38;
 }
 html[data-landing-theme="light"] body:not(.landing-home) .landing-contact-form input::placeholder { color: #687584; }
-html[data-landing-theme="light"] body:not(.landing-home) .landing-contact-form button {
+html[data-landing-theme="light"] body:not(.landing-home) .landing-contact-form > button {
   background: #e9b66f;
   border-color: #e9b66f;
   color: #242b38;
@@ -6901,7 +6942,7 @@ html:not([data-landing-theme="light"]) .hero-map {
 
 .landing-button,
 .landing-signup button,
-.landing-contact-form button,
+.landing-contact-form > button,
 .evaluate-submit-button,
 .evaluate-ready-button,
 .menu-toggle,
@@ -6913,7 +6954,7 @@ html:not([data-landing-theme="light"]) .hero-map {
 
 .landing-button-primary,
 .landing-signup button,
-.landing-contact-form button,
+.landing-contact-form > button,
 .evaluate-submit-button,
 .evaluate-ready-button {
   color: #0a0a0a;
@@ -6926,8 +6967,8 @@ html:not([data-landing-theme="light"]) .hero-map {
 .landing-button-primary:focus-visible,
 .landing-signup button:hover,
 .landing-signup button:focus-visible,
-.landing-contact-form button:hover,
-.landing-contact-form button:focus-visible,
+.landing-contact-form > button:hover,
+.landing-contact-form > button:focus-visible,
 .evaluate-submit-button:hover,
 .evaluate-submit-button:focus-visible,
 .evaluate-ready-button:hover,

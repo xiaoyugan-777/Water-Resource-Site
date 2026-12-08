@@ -278,8 +278,8 @@ html[data-landing-theme] .map-site-chrome.nature-landing .landing-contact-form i
 html[data-landing-theme] .map-site-chrome.nature-landing .landing-contact-form textarea::placeholder { color:#6a8090; }
 html[data-landing-theme] .map-site-chrome.nature-landing .landing-contact-form input:focus,
 html[data-landing-theme] .map-site-chrome.nature-landing .landing-contact-form textarea:focus { border-color:#287fae; box-shadow:0 0 0 3px #287fae20; outline:none; }
-html[data-landing-theme] .map-site-chrome.nature-landing .landing-contact-form button { background:#2179ac; color:#fff; border-color:#2179ac; }
-html[data-landing-theme] .map-site-chrome.nature-landing .landing-contact-form button:hover { background:#185f8a; border-color:#185f8a; }
+html[data-landing-theme] .map-site-chrome.nature-landing .landing-contact-form > button { background:#2179ac; color:#fff; border-color:#2179ac; }
+html[data-landing-theme] .map-site-chrome.nature-landing .landing-contact-form > button:hover { background:#185f8a; border-color:#185f8a; }
 html[data-landing-theme] .map-site-chrome.nature-landing .landing-contact-form .landing-contact-status { color:#216c99; }
 html[data-landing-theme] .map-site-chrome.nature-landing .landing-contact-footer { background:#edf4fa; border-color:#dbe5ed; }
 
