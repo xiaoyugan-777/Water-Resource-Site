@@ -1,9 +1,0 @@
-{
-  "extends": "./tsconfig.json",
-  "compilerOptions": {
-    "module": "ESNext",
-    "rootDir": "api",
-    "noEmit": true
-  },
-  "include": ["api/**/*.ts"]
-}

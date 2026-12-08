@@ -6,7 +6,7 @@
   "scripts": {
     "typecheck": "npm run typecheck:static && npm run typecheck:contact && npm run typecheck:prototype",
     "typecheck:static": "tsc --noEmit",
-    "typecheck:contact": "tsc -p tsconfig.contact.json",
+    "typecheck:contact": "tsc -p api/tsconfig.json --noEmit",
     "typecheck:prototype": "tsc -p tsconfig.react-prototype.json && tsc -p tooling/react-prototype/tsconfig.preview.json --noEmit",
     "preview:prototype": "node tooling/react-prototype/node_modules/typescript/bin/tsc -p tooling/react-prototype/tsconfig.preview.json && node tooling/react-prototype/.preview-build/preview.mjs",
     "build": "tsc",

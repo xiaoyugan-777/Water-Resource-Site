@@ -1,11 +1,29 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { compileFunction } from 'node:vm';
 import ts from 'typescript';
 
-const source = readFileSync(new URL('../api/contact.ts', import.meta.url), 'utf8');
-const { outputText } = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } });
-const { default: endpoint } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
+// Resolve the function's nearest tsconfig just as Vercel does when compiling it.
+const entry = fileURLToPath(new URL('../api/contact.ts', import.meta.url));
+const configPath = ts.findConfigFile(dirname(entry), ts.sys.fileExists);
+const formatDiagnostic = d => ts.flattenDiagnosticMessageText(d.messageText, '\n');
+const config = ts.getParsedCommandLineOfConfigFile(configPath, {}, {
+  ...ts.sys,
+  onUnRecoverableConfigFileDiagnostic: d => assert.fail(formatDiagnostic(d)),
+});
+assert.deepEqual(config.errors, []);
+const program = ts.createProgram([...new Set([...config.fileNames, entry])], config.options);
+let output;
+const emitted = program.emit(program.getSourceFile(entry), (name, content) => {
+  if (name.endsWith('/contact.js')) output = content;
+});
+assert.equal(emitted.emitSkipped, false, emitted.diagnostics.map(formatDiagnostic).join('\n'));
+assert.ok(output, 'The contact function must emit executable JavaScript');
+const serverExports = {};
+compileFunction(output, ['exports'])(serverExports);
+const { default: endpoint } = serverExports;
 const origin = 'https://example.test';
 const validFields = { first_name: 'Aloha', last_name: 'Test', email: 'visitor@example.test', phone: '', message: 'Mahalo!', website: '' };
 
