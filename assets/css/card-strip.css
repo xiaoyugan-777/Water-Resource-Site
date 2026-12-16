@@ -1,3 +1,7 @@
+#topics, .program-stage {
+  --strip-card-width: min(76vw, clamp(280px, 26vw, 500px));
+  --strip-expanded-width: clamp(340px, 32vw, 560px);
+}
 .strip-controls:not([hidden]) {
   display:flex;
   justify-content:flex-end;
