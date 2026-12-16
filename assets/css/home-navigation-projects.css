@@ -137,13 +137,17 @@ html[data-landing-theme] body.nature-landing #topics .landing-topics-label {
 html[data-landing-theme] body.nature-landing .landing-nbs-intro .intro-section-label {
   margin-bottom: 24px;
 }
-html[data-landing-theme] body.nature-landing #topics .toolkit-grid { gap: 32px var(--space); }
+html[data-landing-theme] body.nature-landing #topics .toolkit-grid {
+  --gutter: 28px;
+  gap: 32px var(--space);
+  margin-inline: calc(-1 * var(--gutter));
+  width: calc(100% + 2 * var(--gutter));
+}
 html[data-landing-theme] body.nature-landing #topics .toolkit-grid:first-of-type {
   grid-template-columns: none;
   grid-auto-flow: column;
   grid-auto-columns: var(--card-width);
   min-width: 0;
-  width: 100%;
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
@@ -318,11 +322,6 @@ html[data-landing-theme] body.nature-landing #topics #resources-news + .toolkit-
   letter-spacing: normal;
 }
 
-html[data-landing-theme] body.nature-landing #topics .toolkit-grid:first-of-type {
-  --gutter:28px;
-  margin-inline:calc(-1 * var(--gutter));
-  width:calc(100% + 2 * var(--gutter));
-}
 @media (max-width:640px) {
-  html[data-landing-theme] body.nature-landing #topics .toolkit-grid:first-of-type { --gutter:20px; }
+  html[data-landing-theme] body.nature-landing #topics .toolkit-grid { --gutter:20px; }
 }
