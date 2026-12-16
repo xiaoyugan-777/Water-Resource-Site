@@ -38,6 +38,19 @@
     background-position: center;
     background-size: 94% 100%;
   }
+
+  /* Only the strip's background extends below the usable viewport. Keep
+     the logos above the toolbar and the extension out of the layout. */
+  #home-landscape + .landing-support { position: relative; }
+  #home-landscape + .landing-support::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    z-index: 1;
+    height: max(0px, var(--screen-height, 100dvh) - 100dvh);
+    background: inherit;
+    pointer-events: none;
+  }
 }
 
 /* Keep the partner strip in view when the browser leaves little vertical space. */
