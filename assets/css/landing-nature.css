@@ -111,7 +111,7 @@ html .nature-landing .nature-nav-brand:hover { color: #fff; background: #87ac28;
   html .nature-landing .nature-nav-dropdown > summary { min-height: 36px; font-size: 11px; }
   html .nature-landing .nature-nav-contact { display: none; }
   html .nature-landing .nature-nav-panel { position: absolute; left: auto; right: 0; min-width: 205px; }
-  html .nature-landing .nature-nav-brand { margin-bottom: 0; align-self: flex-start; }
+  html .nature-landing .nature-nav-brand { margin-bottom: 0; }
 }
 
 /* Cool white and blue identity for the Hawaiʻi hub. */
