@@ -10,10 +10,25 @@
 .role-guide .guide-buttons a { text-decoration:none; }
 .role-directory { scroll-margin-top:28px; }
 @media(max-width:1000px) {
-  .role-guide .guide-map { height:42%; }
-  .role-guide .guide-caption { margin:auto auto 6svh; }
-  .role-guide .guide-caption p { max-width:520px; }
-  .role-guide > header { min-height:560px; }
+  /* Keep the map and copy in flow when they stack, including on short screens. */
+  .role-guide > header {
+    height:auto;
+    min-height:0;
+    grid-template-columns:minmax(0,1fr);
+    gap:clamp(16px,3vw,28px);
+    padding-block:clamp(16px,4vw,32px) clamp(32px,6vw,56px);
+  }
+  .role-guide .guide-map {
+    position:static;
+    justify-self:center;
+    width:min(86%,440px);
+    height:clamp(144px,min(60vw,30svh),300px);
+  }
+  .role-guide .guide-caption { min-width:0; margin:0 auto; }
+  .role-guide .guide-caption p { max-width:min(100%,520px); }
+}
+@media(max-width:600px) {
+  .role-guide #guide-title { --page-heading-size:clamp(32px,8.5vw,40px); }
 }
 
 .role-directory {
