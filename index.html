@@ -55,17 +55,32 @@
     <script>
       (() => {
         const intro = document.querySelector('.hub-opening');
-        const key = 'hawaii-hub-entered';
         if (location.hash || !intro.showModal) return;
         const preview = new URLSearchParams(location.search).has('intro');
-        try { if (!preview && localStorage.getItem(key)) return; } catch {}
+        const fromHub = document.referrer.startsWith(new URL('./', location.href).href);
+        if (!preview && (fromHub || history.state?.hubEntered)) return;
+
+        // Remember this visit on its history entry, never across independent visits.
+        function markEntered() {
+          try {
+            history.replaceState({ ...history.state, hubEntered: true }, '');
+          } catch {
+            // Browsers that restrict history updates must still let visitors enter.
+          }
+        }
         intro.showModal();
+        intro.addEventListener('click', event => {
+          if (event.target.closest('a') && !event.metaKey && !event.ctrlKey && !event.shiftKey) markEntered();
+        });
+        window.addEventListener('pageshow', event => {
+          if (event.persisted && intro.open && history.state?.hubEntered) intro.close();
+        });
         let startY;
         function enter(event) {
           if (event.target.closest('nav') && event.type !== 'cancel' && event.type !== 'click') return;
           event.preventDefault();
           if (intro.classList.contains('leaving')) return;
-          try { localStorage.setItem(key, '1'); } catch {}
+          markEntered();
           // Reveal the home header even if the browser restored a previous scroll offset.
           window.scrollTo({ top: 0, behavior: 'instant' });
           intro.classList.add('leaving');
@@ -154,11 +169,6 @@
           const slot = document.createComment('Home navigation');
           nav.before(slot);
           opening.prepend(nav);
-          opening.addEventListener('click', event => {
-            if (event.target.closest('a')) {
-              try { localStorage.setItem('hawaii-hub-entered', '1'); } catch {}
-            }
-          });
           opening.addEventListener('close', () => {
             nav.querySelectorAll('details').forEach(menu => menu.open = false);
             nav.querySelector('[aria-expanded="true"].nature-menu-toggle')?.click();
