@@ -17,13 +17,14 @@
 #home-landscape .landing-hero-content {
   padding-block: clamp(16px, 6svh, 72px);
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1199px) and (max-height: 540px) {
   #home-landscape.landing-hero {
     --home-bars: 130px;
     /* Center the copy between equal tracks, reserving room for the islands on short screens. */
+    height: calc(100vh - var(--home-bars));
     height: calc(100dvh - var(--home-bars));
     min-height: min-content;
-    grid-template-rows: minmax(0, 1fr) auto minmax(min(34vw, clamp(120px, 18svh, 170px)), 1fr);
+    grid-template-rows: minmax(0, 1fr) auto minmax(min(34vw, 18svh, 170px), 1fr);
   }
   #home-landscape .landing-hero-content {
     grid-row: 2;
@@ -39,6 +40,44 @@
   }
 }
 
+/* Keep the partner strip in view when the browser leaves little vertical space. */
+@media (max-width: 760px) and (max-height: 600px), (max-width: 1199px) and (max-height: 540px) {
+  #home-landscape .landing-hero-content { padding-block: 8px; }
+  #home-landscape #landing-title { --page-heading-size: clamp(24px, 5.5svh, 34px); }
+  #home-landscape .landing-summary {
+    margin-top: clamp(6px, 2svh, 12px);
+    font-size: clamp(14px, 3svh, 16px);
+    line-height: 1.4;
+  }
+  #home-landscape .landing-actions { margin-top: clamp(8px, 2.5svh, 15px); }
+  #home-landscape .landing-button { min-height: 44px; padding-block: 10px; }
+}
+
+/* In landscape the islands can sit beside the copy instead of taking another row. */
+@media (orientation: landscape) and (max-width: 1199px) and (max-height: 540px) {
+  #home-landscape.landing-hero { grid-template: auto / 65% 1fr; }
+  #home-landscape .landing-hero-content {
+    grid-area: 1 / 1;
+    width: calc(100% - 32px);
+    padding-block: 4px;
+  }
+  #home-landscape .hero-map { grid-area: 1 / 2; }
+  #home-landscape #landing-title { --page-heading-size: clamp(21px, 7svh, 34px); }
+  #home-landscape .landing-button { width: min(100%, 235px); }
+  #home-landscape + .landing-support .landing-support-list li {
+    min-height: 48px;
+    padding-block: 4px;
+  }
+}
+
+/* The navigation wraps to two rows on wider phones in landscape. */
+@media (min-width: 761px) and (max-width: 1199px) and (max-height: 360px) {
+  .page-shell:has(#home-landscape) > nav .nature-navigation-inner { row-gap: 0; padding-block: 4px 0; }
+  .page-shell:has(#home-landscape) > nav :is(.nature-navigation-links, .nature-navigation-links > a, summary) {
+    height: 44px;
+    min-height: 44px;
+  }
+}
 
 #assessment.landing-assessment-page {
   padding: 48px max(24px, 8vw, (100% - 1240px)/2);
