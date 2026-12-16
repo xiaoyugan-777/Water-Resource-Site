@@ -114,7 +114,36 @@
         // returned pixels retain the same lossless encoding used for point lookup.
         return Object.freeze({ getMetadata, getRainfallAt, getRaster: loadRaster });
     }
+    // Each HCDP job publishes a separate, validated data branch. Local months
+    // remain usable if the public mirror is unreachable or behind this build.
+    const mirrored = new Map();
+    async function syncMonths(key, local) {
+        if (key !== "temperature" && key !== "rainfall")
+            return local;
+        const root = new URL(`https://raw.githubusercontent.com/xiaoyugan-777/Water-Resource-Site/codex/hcdp-monthly-${key}-data/assets/data/`);
+        try {
+            const response = await fetch(new URL(key + "-months.json", root), {
+                cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(4000),
+            });
+            if (!response.ok)
+                return local;
+            const index = await response.json();
+            if (index.version !== 1 || !Array.isArray(index.months) || index.latest !== index.months[0] ||
+                !index.months.every((m) => typeof m === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(m)))
+                return local;
+            for (const month of index.months) {
+                if (month > local[0])
+                    mirrored.set(key + month, new URL(key + "-monthly/" + month + "/", root));
+            }
+            return [...new Set([...local, ...index.months.filter((m) => m > local[0])])].sort().reverse();
+        }
+        catch {
+            return local;
+        }
+    }
     window.HCDPRainfall = Object.freeze({
+        syncMonths,
+        monthFolder: (key, month, local) => mirrored.get(key + month) ?? local,
         createRainfallQuery,
         coordinateToPixel,
         decodeRGB,

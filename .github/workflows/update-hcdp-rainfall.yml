@@ -2,8 +2,8 @@ name: Update HCDP monthly rainfall
 
 on:
   schedule:
-    # Retry weekly so a month published after the 15th is not missed.
-    - cron: '23 18 * * 1'
+    # Retry daily so a month published after the 15th is not missed.
+    - cron: '23 18 * * *'
   workflow_dispatch:
     inputs:
       month:

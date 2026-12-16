@@ -9,7 +9,7 @@ on:
       - scripts/sync_hcdp_temperature_history.py
       - tests/test_hcdp_temperature.py
   schedule:
-    - cron: '41 19 * * 1'
+    - cron: '41 19 * * *'
   workflow_dispatch:
     inputs:
       verify_only:

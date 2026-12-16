@@ -41,6 +41,8 @@ type RainfallResult =
   | { status: "error"; value: null; error: unknown };
 type RasterURLs = { metadataURL: string | URL; rasterURL: string | URL };
 interface RainfallApi {
+  syncMonths(key: string, local: string[]): Promise<string[]>;
+  monthFolder(key: string, month: string, local: URL): URL;
   decodeRGB(red: number, green: number, blue: number): number | null;
   coordinateToPixel(lat: number, lng: number, metadata: RainfallMetadata): RasterPixel | null;
   createRainfallQuery(options: RasterURLs): {

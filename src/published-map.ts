@@ -148,6 +148,8 @@ $('[data-reset]').onclick=()=>{island.value='';topic.value='';points.checked=bou
 $('[data-toggle]').onclick=()=>{const closed=root.classList.toggle('hx-collapsed');$('[data-toggle]').setAttribute('aria-expanded',String(!closed));setTimeout(()=>map.invalidateSize(),50);};
 new ResizeObserver(()=>map.invalidateSize({pan:true,animate:false})).observe($('.hx-stage'));
 
+if (root.classList.contains('hx-workspace')) window.attachMapClimate?.(root, map);
+
 const mapDataPromise: Promise<[MapFeatures<IslandProperties>, MapFeatures<PlaceProperties>]> =window.HAWAII_MAP_DATA
  ? Promise.resolve([window.HAWAII_MAP_DATA.coast,window.HAWAII_MAP_DATA.regions])
  : Promise.all([fetchJSONWithRetry<MapFeatures<IslandProperties>>(dataURL),fetchJSONWithRetry<MapFeatures<PlaceProperties>>(regionURL)]);

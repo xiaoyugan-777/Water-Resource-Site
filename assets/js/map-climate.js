@@ -53,6 +53,7 @@
         let raster;
         let popup;
         let archiveBase;
+        let localLatest = "";
         let range;
         function clearRaster() {
             overlay?.remove();
@@ -116,7 +117,7 @@
             const date = month.value;
             status.textContent = "Loading " + monthName(date) + "…";
             try {
-                const folder = archiveBase ? new URL(date + "/", archiveBase) : dataRoot;
+                const folder = archiveBase ? rainfallApi.monthFolder(key, date, new URL(date + "/", archiveBase)) : dataRoot;
                 const query = rainfallApi.createRainfallQuery({
                     metadataURL: new URL(key + "-metadata.json", folder),
                     rasterURL: new URL(key + "-values.png", folder),
@@ -157,6 +158,13 @@
                 if (revision !== id)
                     return;
                 clearRaster();
+                if (archiveBase && date > localLatest && date === month.options[0]?.value) {
+                    month.value = localLatest;
+                    await loadMonth();
+                    if (revision === id + 1)
+                        status.textContent = "Newer download unavailable. " + status.textContent;
+                    return;
+                }
                 status.textContent = "This monthly raster could not load.";
                 console.warn("HCDP raster unavailable", error);
             }
@@ -188,7 +196,10 @@
                     if (!Array.isArray(index.months) || !index.months.length || index.months[0] !== index.latest ||
                         !index.months.every(m => /^\d{4}-(0[1-9]|1[0-2])$/.test(m)))
                         throw Error("Invalid archive");
-                    months = index.months;
+                    months = await rainfallApi.syncMonths(key, index.months);
+                    if (revision !== id)
+                        return;
+                    localLatest = index.latest;
                 }
                 catch (error) {
                     if (key !== "rainfall")
@@ -203,7 +214,7 @@
                 if (revision !== id)
                     return;
                 archiveBase = base;
-                month.replaceChildren(...months.map(m => new Option(monthName(m), m)));
+                month.replaceChildren(...months.map(m => new Option(monthName(m) + (m === months[0] ? " · Latest available" : ""), m)));
                 $("[data-month-field]").hidden = false;
                 await loadMonth();
             }

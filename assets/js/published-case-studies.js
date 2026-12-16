@@ -426,7 +426,7 @@
                     throw new Error("Rainfall history index is invalid");
                 }
                 hasRainfallArchive = true;
-                return index.months;
+                return window.HCDPRainfall.syncMonths("rainfall", index.months);
             })
                 .catch(async (error) => {
                 console.warn("Rainfall history index unavailable; using current rainfall only", error);
@@ -460,7 +460,7 @@
                     index.latest !== index.months[0]) {
                     throw new Error("Temperature history index is invalid");
                 }
-                return index.months;
+                return window.HCDPRainfall.syncMonths("temperature", index.months);
             }).catch((error) => {
                 console.warn("Verified HCDP mean temperature unavailable", error);
                 return [];
@@ -495,7 +495,7 @@
             climateOverlay = null;
         }
         $(`[data-climate-status]`).textContent = `Loading verified HCDP mean temperature for ${formatRainfallPeriod(month)}…`;
-        const base = new URL(`../data/temperature-monthly/${month}/`, scriptURL);
+        const base = window.HCDPRainfall.monthFolder("temperature", month, new URL(`../data/temperature-monthly/${month}/`, scriptURL));
         const query = window.HCDPRainfall.createRainfallQuery({
             metadataURL: new URL("temperature-metadata.json", base).href,
             rasterURL: new URL("temperature-values.png", base).href,
@@ -557,7 +557,7 @@
             climateOverlay = null;
         }
         $("[data-climate-status]").textContent = `Loading verified HCDP rainfall for ${formatRainfallPeriod(month)}…`;
-        const base = new URL(`../data/rainfall-monthly/${month}/`, scriptURL);
+        const base = window.HCDPRainfall.monthFolder("rainfall", month, new URL(`../data/rainfall-monthly/${month}/`, scriptURL));
         const query = hasRainfallArchive
             ? window.HCDPRainfall.createRainfallQuery({
                 metadataURL: new URL("rainfall-metadata.json", base).href,

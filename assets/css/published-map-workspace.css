@@ -95,3 +95,12 @@ html body.island-map-page .hx-workspace .hx-sidebar .hx-eyebrow { font-size:12px
 html body.island-map-page .hx-workspace .hx-sidebar :is(.hx-disclaimer,small) { font-size:12px; line-height:1.5; }
 html body.island-map-page .hx-workspace .hx-panel-tabs button { font-size:14px; font-weight:500; }
 html body.island-map-page .hx-workspace .hx-panel-tabs [data-workspace-close] { font-size:22px; }
+
+.hx-workspace .map-climate { padding-bottom:16px; border-bottom:1px solid #829bb980; margin-bottom:16px; }
+.hx-workspace .map-climate [hidden] { display:none; }
+.hx-workspace .map-climate-range { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.hx-workspace .map-climate input { width:100%; min-width:0; box-sizing:border-box; accent-color:#1374b5; }
+.hx-workspace .map-climate input[type=number] { padding:7px; background:white; color:#102c48; border:1px solid #b8cede; }
+.hx-workspace .map-climate-scale { height:12px; margin:10px 0 4px; }
+.hx-workspace .map-climate [data-status] { font-size:14px; line-height:1.45; }
+.hx-workspace .map-climate [data-climate-actions] { display:grid; gap:8px; }
