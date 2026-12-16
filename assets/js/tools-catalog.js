@@ -78,25 +78,6 @@ const toolCatalog = [
         "previousName": "Climate Resilience Oʻahu data and maps"
     },
     {
-        "name": "Evaluate · InEvalTool",
-        "group": "Evaluate & share",
-        "description": "Plan an evaluation from climate risks through reporting results.",
-        "owner": "Oleson Lab / CIROH",
-        "status": "Live",
-        "url": "./evaluate.html#evaluation-steps",
-        "question": "How can I evaluate our project?",
-        "howTo": "Open the evaluation steps and enter the climate risk your project aims to address.",
-        "floodRelevance": "Choose indicators that track the flood impacts your project aims to reduce.",
-        "goodToKnow": null,
-        "audience": [
-            "Community groups",
-            "Agencies",
-            "Researchers"
-        ],
-        "islands": null,
-        "screenshot": null
-    },
-    {
         "name": "FEMA Flood Map Service Center",
         "group": "Flooding now",
         "description": "Look up mapped flood hazards by address.",
@@ -248,25 +229,6 @@ const toolCatalog = [
         "islands": null,
         "screenshot": null,
         "previousName": "NOAA National Water Prediction Service"
-    },
-    {
-        "name": "NbS Assistant",
-        "group": "Evaluate & share",
-        "description": "Ask questions about using the NbS toolkit.",
-        "owner": "Oleson Lab",
-        "status": "Prototype",
-        "url": "./tool.html",
-        "question": "Where can I get help using the toolkit?",
-        "howTo": "Enter a question that names your site and the planning or evaluation task you need help with.",
-        "floodRelevance": "Use it to find resources for planning or evaluating a flood project.",
-        "goodToKnow": null,
-        "audience": [
-            "Community groups",
-            "Agencies",
-            "Researchers"
-        ],
-        "islands": null,
-        "screenshot": null
     },
     {
         "name": "National Weather Service Honolulu",

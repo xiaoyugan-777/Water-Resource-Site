@@ -66,6 +66,12 @@
         const description = document.createElement('p');
         description.textContent = tool.description;
         link.append(title, description);
+        if (reasons.length) {
+            const action = document.createElement('span');
+            action.className = 'recommendation-action';
+            action.textContent = 'View tool';
+            link.append(action);
+        }
         return link;
     }
     for (const [index, tool] of tools.entries()) {

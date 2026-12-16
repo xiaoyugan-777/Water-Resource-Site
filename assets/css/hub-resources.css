@@ -1,0 +1,7 @@
+.hub-resources { padding:clamp(40px,6vw,92px) max(6vw,(100% - 1100px)/2); background:white; color:#091331; font:16px/1.55 Arial,sans-serif; }
+.hub-resources h1 { font:700 clamp(32px,5vw,70px)/1.1 Arial,sans-serif; letter-spacing:-.05em; text-transform:uppercase; color:#091331; margin:0 0 40px; }
+.hub-resources section { padding:26px 0; border-top:1px solid #b8d3e7; scroll-margin-top:90px; }
+.hub-resources h2 { font:700 clamp(22px,2vw,30px)/1.2 Arial,sans-serif; margin:0; color:#091331; }
+.hub-resources p { color:#475b6e; margin:12px 0; max-width:66ch; }
+.hub-resources a { color:#076bb8; font-weight:700; text-underline-offset:4px; }
+.hub-resources section:target h2 { color:#076bb8; }

@@ -1,4 +1,4 @@
-@import url("landing-nature.css?v=39");
+@import url("landing-nature.css?v=display-6");
 /* Reference-inspired homepage. Scoped to preserve standalone tools and maps. */
 html .nature-landing { --landing-accent: #a3bd43; }
 html .nature-landing .landing-header {
@@ -80,41 +80,6 @@ html .nature-landing a:focus-visible, html .nature-landing button:focus-visible 
   html .nature-landing .topic-card { transition: none; }
 }
 
-/* White secondary navigation, with a projecting green brand tile. */
-html .nature-landing .nature-navigation { position: relative; z-index: 25; background: #fff; border-bottom: 1px solid #e5e5df; color: #555; }
-html .nature-landing .nature-navigation-inner { width: min(1100px, calc(100% - 48px)); min-height: 56px; margin-inline: auto; display: flex; align-items: stretch; gap: 28px; }
-html .nature-landing .nature-nav-brand { position: relative; z-index: 2; flex: 0 0 76px; height: 76px; margin-bottom: -20px; padding: 10px; background: #97be32; color: #fff; font-size: 17px; font-weight: 800; line-height: 1.08; letter-spacing: -.05em; text-decoration: none; }
-html .nature-landing .nature-navigation-links { display: flex; align-items: stretch; gap: 28px; flex: 1; }
-html .nature-landing .nature-navigation-links > a,
-html .nature-landing .nature-nav-dropdown > summary,
-html .nature-landing .nature-nav-contact { display: flex; align-items: center; gap: 8px; min-height: 56px; color: #555; font-size: 13px; font-weight: 400; text-transform: uppercase; text-decoration: none; white-space: nowrap; cursor: pointer; }
-html .nature-landing .nature-nav-dropdown { position: relative; }
-html .nature-landing .nature-nav-dropdown > summary { list-style: none; }
-html .nature-landing .nature-nav-dropdown > summary::-webkit-details-marker { display: none; }
-html .nature-landing .nature-nav-dropdown > summary span { font-size: 19px; line-height: 1; }
-html .nature-landing .nature-nav-dropdown[open] > summary { color: #61831c; }
-html .nature-landing .nature-nav-panel { position: absolute; top: 100%; left: -18px; min-width: 240px; padding: 10px 0; background: #fff; border-top: 3px solid #97be32; box-shadow: 0 8px 24px #15231c26; }
-html .nature-landing .nature-nav-panel a { display: block; padding: 12px 18px; color: #555; font-size: 14px; text-decoration: none; }
-html .nature-landing .nature-nav-panel a:hover { background: #f7fbd9; }
-html .nature-landing .nature-nav-contact { border-left: 1px solid #e5e5df; padding-left: 28px; }
-html .nature-landing .nature-navigation a:hover,
-html .nature-landing .nature-nav-dropdown summary:hover { color: #61831c; }
-html .nature-landing .nature-nav-brand:hover { color: #fff; background: #87ac28; }
-@media (max-width: 900px) {
-  html .nature-landing .nature-navigation-inner { gap: 18px; }
-  html .nature-landing .nature-navigation-links { gap: 18px; flex-wrap: wrap; }
-  html .nature-landing .nature-nav-contact { padding-left: 16px; }
-}
-@media (max-width: 700px) {
-  html .nature-landing .nature-navigation-inner { width: calc(100% - 32px); gap: 16px; }
-  html .nature-landing .nature-navigation-links { gap: 0 18px; padding-block: 6px; }
-  html .nature-landing .nature-navigation-links > a,
-  html .nature-landing .nature-nav-dropdown > summary { min-height: 36px; font-size: 11px; }
-  html .nature-landing .nature-nav-contact { display: none; }
-  html .nature-landing .nature-nav-panel { position: absolute; left: auto; right: 0; min-width: 205px; }
-  html .nature-landing .nature-nav-brand { margin-bottom: 0; align-self: flex-start; }
-}
-
 /* Cool white and blue identity for the Hawaiʻi hub. */
 html .nature-landing { --landing-accent: #277eaf; }
 html .nature-landing .landing-header {
@@ -126,16 +91,7 @@ html .nature-landing .landing-header {
 }
 html .nature-landing .landing-brand-name strong { color: #20394b; }
 html .nature-landing .landing-brand-name > span { color: #647b8c; }
-html .nature-landing .nature-navigation { background: #fff; border-bottom-color: #dbe5ed; }
-html .nature-landing .nature-nav-brand { background: #287fae; }
-html .nature-landing .nature-nav-brand:hover { background: #1c658f; }
-html .nature-landing .nature-nav-dropdown[open] > summary,
-html .nature-landing .nature-navigation a:hover,
-html .nature-landing .nature-nav-dropdown summary:hover { color: #216c99; }
-html .nature-landing .nature-navigation .nature-nav-brand:hover { color: #fff; }
-html .nature-landing .nature-nav-panel { border-top-color: #287fae; }
-html .nature-landing .nature-nav-panel a:hover { background: #edf5fb; }
-html .nature-landing .nature-nav-contact { border-left-color: #dbe5ed; }
+
 html .nature-landing .landing-kicker { color: #cde9fa; }
 html .nature-landing .landing-button-primary { background: #2179ac; border-color: #2179ac; color: #fff; }
 html .nature-landing .landing-button-primary:hover { background: #185f8a; border-color: #185f8a; }
@@ -846,7 +802,7 @@ html[data-landing-theme] .map-site-chrome.nature-landing #our-work .impact-info-
 html[data-landing-theme] .map-site-chrome.nature-landing #our-work .impact-info-close:hover { color:#555; }
 '''
 )
-p=Path('index.html');p.write_text(p.read_text().replace('landing-nature.css?v=31','landing-nature.css?v=32'))
+p=Path('index.html');p.write_text(p.read_text().replace('landing-nature.css?v=display-6','landing-nature.css?v=display-6'))
 s=Path('assets/css/landing-nature.css').read_text();assert s.count('{')==s.count('}')
 print('Verified legend-style white panel, gray header, separators and regular body typography.')
 PY

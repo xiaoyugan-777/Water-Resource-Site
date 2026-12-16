@@ -1,0 +1,18 @@
+/* Standalone community sign-up. */
+#contact .landing-contact-main {
+  min-height:calc(90svh - 80px);
+  padding-block:clamp(42px,7vw,110px);
+  box-sizing:border-box;
+}
+#community-heading { margin:0 0 20px; color:#091331; }
+#contact .landing-contact-copy > p {
+  max-width:36ch;
+  font-size:clamp(17px,1.35vw,21px) !important;
+  font-weight:400 !important;
+  color:#455d71;
+}
+#contact .landing-contact-email-hint { left:auto; right:0; max-width:min(210px,55vw); }
+@media(max-width:900px) {
+  #contact .landing-contact-main { grid-template-columns:1fr; min-height:auto; width:min(620px,100% - 48px); }
+  #contact .landing-contact-copy > p { max-width:100%; }
+}

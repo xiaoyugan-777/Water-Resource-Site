@@ -124,23 +124,16 @@ waterresources/
 │   └── main.ts                     # maintained TypeScript source
 ├── pages/
 │   ├── about.html
-│   ├── bibliography.html
 │   ├── case-study-platform.html
 │   ├── conferences.html
-│   ├── education.html
-│   ├── evidence-tool.html
 │   ├── join-us.html
 │   ├── knowledge-hub.html
-│   ├── nbs-guidelines.html
 │   ├── news.html
-│   ├── outputs.html
 │   ├── privacy-policy.html
 │   ├── partners.html
 │   ├── strategic-partners.html
-│   ├── support.html
 │   ├── team.html
-│   ├── technical-partners.html
-│   └── tool.html
+│   └── technical-partners.html
 ├── index.html
 ├── README.md
 └── .gitignore
@@ -150,8 +143,6 @@ waterresources/
 
 - `index.html`: homepage
 - `pages/partners.html`: Partners page
-- `pages/tool.html`: Tool page
-- `pages/evidence-tool.html`: CIROH-NbS InEvalTool placeholder page
 
 ## Navigation Notes
 

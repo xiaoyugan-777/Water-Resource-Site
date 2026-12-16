@@ -957,62 +957,263 @@ html[data-landing-theme] body.nature-landing .landing-topics {
  }
 }
 
-/* Keep the supporting organizations visible directly below the hero. */
-body.landing-home.nature-landing .landing-support {
-  padding: 16px clamp(24px, 4vw, 48px);
-  background: #fff;
-  color: #20394b;
-}
-body.landing-home.nature-landing .landing-support-inner,
-body.landing-home.nature-landing .landing-support-list {
+html:has(.hub-opening[open]) { overflow: hidden; }
+.hub-opening::backdrop { background: transparent; }
+dialog.hub-opening[open] {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 6svh 6vw;
+  background: linear-gradient(90deg,#001e32a8,transparent),linear-gradient(0deg,#00182799,transparent 55%),url('../images/kaneohe-bay-share.jpg') center/cover #123950;
+  color: white;
+  touch-action: auto;
+  overscroll-behavior: contain;
+  font: 700 18px/1 Arial,sans-serif;
+}
+/* Share the opening display type across legacy page themes. */
+.hub-opening > div,
+body h1 {
+  font: 600 min(9.5vw, 16svh)/.98 Arial, sans-serif !important;
+  letter-spacing: -.055em !important;
+  text-transform: uppercase !important;
+}
+/* Inner pages use a smaller display scale than the opening. */
+body {
+  --page-heading-size: clamp(40px, 4.5vw, 64px);
+}
+body.nature-landing #landing-title {
+  --page-heading-size: clamp(38px, 4.1vw, 58px);
+  max-width: 820px !important;
+}
+@media (max-width: 600px) {
+  body { --page-heading-size: clamp(36px, 8.5vw, 48px); }
+  body.nature-landing #landing-title { --page-heading-size: clamp(34px, 8vw, 46px); }
+}
+body h1 {
+  font-size: min(var(--page-heading-size), var(--title-fit, 100vw)) !important;
+  line-height: 1.14 !important;
+  min-width: 0;
+  max-width: 100% !important;
+  white-space: normal;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.hub-opening em { font: italic 1.12em/1 Georgia,serif; color: #dcf5e7; }
+/* Match the opening copy and navigation labels without styling tool controls. */
+body h1:not(#landing-title) + p,
+body.nature-landing .hub-opening > p {
+  font: 600 clamp(17px, min(1.92vw, 3.6svh), 32px)/1.46 "Helvetica Neue", Arial, sans-serif !important;
+  letter-spacing: -.018em !important;
+  text-wrap: pretty;
+}
+body :is(.guide-buttons, .evaluate-actions, .tool-hero-actions, .tools-entry-links) > a,
+body h1 + p + a,
+body.nature-landing .hub-opening > button {
+  font: 700 var(--nav-label-size, 13px)/1.3 Arial, sans-serif !important;
+  text-transform: uppercase !important;
+  letter-spacing: normal !important;
+}
+body.nature-landing .hub-opening > p {
+  max-width: min(100%, 24em);
+  margin: 0 0 -1svh;
+  color: white;
+  text-shadow: 0 1px 4px #00182766;
+  text-wrap: pretty;
+}
+body.nature-landing .hub-opening > button {
+  width: fit-content;
+  display: flex;
   align-items: center;
-  gap: 8px 24px;
+  gap: 18px;
+  background: transparent;
+  color: white;
+  border: 0;
+  border-bottom: 1px solid;
+  border-radius: 0;
+  padding: 10px 0;
+  cursor: pointer;
+}
+html[data-landing-theme] body.nature-landing .hub-opening > nav {
+  width: 96vw;
+  margin: -3svh -4vw 0;
+  background: transparent;
+  border: 0;
+  font: 400 16px/1.4 Arial,sans-serif;
+  touch-action: auto;
+}
+html[data-landing-theme] .hub-opening nav .nature-navigation-inner {
+  width: 100%; max-width: none; padding: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px;
+}
+html[data-landing-theme] .hub-opening nav .nature-nav-brand {
+  background: transparent; color: white; margin: 0; padding: 0;
+  height: auto; flex: none; font-size: 16px;
+}
+html[data-landing-theme] .hub-opening nav .nature-navigation-links,
+html[data-landing-theme] .hub-opening nav .nature-menu-toggle {
+  background: #111218a8; backdrop-filter: blur(14px); color: white;
+  border-radius: 3px; padding-inline: 14px;
+}
+html[data-landing-theme] .hub-opening nav .nature-navigation-links {
+  flex: 0 1 auto; gap: clamp(10px,1.6vw,32px);
+}
+html[data-landing-theme] .hub-opening nav :is(.nature-navigation-links > a, summary, summary a, summary span) {
+  color: white; font: 500 clamp(13px,1.15vw,18px)/1.3 Arial,sans-serif;
+  text-transform: none; padding-inline: 0; letter-spacing: normal;
+  background: transparent;
+}
+html[data-landing-theme] .hub-opening nav .nature-nav-contact {
+  display: inline-flex; align-items: center; gap: 18px; flex: none;
+  padding: 0 18px; min-height: 48px; background: #0665ff; color: white;
+  border: none; border-radius: 3px; font: 700 13px Arial,sans-serif;
+  text-transform: uppercase;
+}
+.hub-opening .nature-nav-contact::after { content: "↗" / ""; font: 24px Arial; }
+@media (min-width:761px) and (max-width:1050px) {
+  html[data-landing-theme] .hub-opening nav .nature-navigation-inner { flex-wrap: wrap; }
+  html[data-landing-theme] .hub-opening nav .nature-navigation-links {
+    order: 1; flex-basis: 100%; justify-content: space-between;
+  }
+}
+@media (max-width:760px) {
+  html[data-landing-theme] .hub-opening nav .nature-navigation-inner { gap: 8px; }
+  html[data-landing-theme] .hub-opening nav .nature-nav-brand { font-size: 12px; }
+  html[data-landing-theme] .hub-opening nav .nature-nav-contact { gap: 6px; padding: 0 9px; font-size: 11px; }
+  html[data-landing-theme] .hub-opening nav.menu-expanded .nature-navigation-links {
+    flex-basis: 100%; gap: 0; background: #101d2af5;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hub-opening.leaving { animation: hub-reveal .8s cubic-bezier(.76,0,.24,1) forwards; }
+}
+@keyframes hub-reveal { to { transform: translateY(-100%); } }
+
+/* Static partner strip below the homepage hero. */
+body.landing-home.nature-landing .landing-support {
+  padding: 0 clamp(24px, 4vw, 48px);
+  background: #f2f6f7;
+  color: #405e73;
 }
 body.landing-home.nature-landing .landing-support-inner {
-  max-width: 1100px;
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 60px);
+  max-width: 1200px;
   margin-inline: auto;
 }
 body.landing-home.nature-landing .landing-support h2 {
   margin: 0;
+  padding: 12px clamp(24px, 4vw, 60px) 12px 0;
+  border-right: 1px solid #c7d5de;
   color: inherit;
-  font: 400 13px / 1.4 "Fira Sans", sans-serif;
+  letter-spacing: normal;
 }
 body.landing-home.nature-landing .landing-support-list {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  column-gap: clamp(36px, 5vw, 76px);
   margin: 0;
   padding: 0;
   list-style: none;
-  font: 400 15px / 1.4 "Fira Sans", sans-serif;
+  font-family: "Fira Sans", sans-serif;
 }
 body.landing-home.nature-landing .landing-support-list li {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 20px 0;
+  color: #1c3345;
 }
 body.landing-home.nature-landing .landing-support-list img {
   flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
   object-fit: contain;
+}
+body.landing-home.nature-landing .landing-support h2,
+body.landing-home.nature-landing .landing-support-list span {
+  font: 700 16px/1.3 Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+body.landing-home.nature-landing .landing-support-brand-uh span {
+  max-width: 210px;
+}
+
+@media (max-width: 700px) {
+  body.landing-home.nature-landing .landing-support {
+    padding-inline: 14px;
+  }
+  body.landing-home.nature-landing .landing-support-inner {
+    gap: 12px;
+  }
+  body.landing-home.nature-landing .landing-support h2 {
+    padding-right: 12px;
+    font-size: 13px;
+  }
+  body.landing-home.nature-landing .landing-support-list {
+    grid-template-columns: auto 1fr;
+    column-gap: 12px;
+  }
+  body.landing-home.nature-landing .landing-support-list li {
+    min-height: 64px;
+    gap: 6px;
+    padding: 10px 0;
+  }
+  body.landing-home.nature-landing .landing-support-list img {
+    width: 26px;
+    height: 26px;
+  }
+  body.landing-home.nature-landing .landing-support-list span,
+  body.landing-home.nature-landing .landing-support-brand-uh span {
+    font-size: 13px;
+  }
 }
 
 /* The introduction uses the same neutral card treatment as the toolkit. */
 body.landing-home.nature-landing .landing-nbs-intro {
-  padding: 16px 28px 0;
+  padding: clamp(20px, 3vw, 40px) 28px;
+  background: #fff;
 }
 body.landing-home.nature-landing .landing-nbs-intro-inner {
   display: grid;
-  gap: clamp(16px, 4vw, 56px);
-  max-width: 1280px;
+  gap: 10px;
+  max-width: 950px;
   margin-inline: auto;
-  padding: clamp(24px, 3.5vw, 48px);
-  background: #f4f5f6;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   color: #555;
   font-family: "Fira Sans", sans-serif;
   letter-spacing: normal;
 }
+body.landing-home.nature-landing .landing-nbs-intro-inner > * {
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  width: 100%;
+  min-height: clamp(360px, 38vw, 440px);
+  padding: clamp(22px, 3vw, 40px);
+  background: #f4f5f6;
+}
 body.landing-home.nature-landing .landing-nbs-intro h2 {
   margin: 0;
-  font: 300 clamp(26px, 2.3vw, 38px) / 1.25 "Fira Sans", sans-serif;
+  align-content: start;
+  padding-top: clamp(72px, 7vw, 96px);
+  text-align: left;
+  font: 300 clamp(30px, 3.4vw, 44px) / 1.18 "Fira Sans", sans-serif;
   color: inherit;
   letter-spacing: normal;
   text-wrap: balance;
@@ -1020,14 +1221,18 @@ body.landing-home.nature-landing .landing-nbs-intro h2 {
 body.landing-home.nature-landing .landing-nbs-intro-copy {
   display: grid;
   gap: 12px;
-  max-width: 65ch;
-  font: 400 clamp(16px, 1.2vw, 18px) / 1.55 "Fira Sans", sans-serif;
+  font: 400 clamp(16px, 1.25vw, 18px) / 1.5 "Fira Sans", sans-serif;
 }
 body.landing-home.nature-landing .landing-nbs-intro-copy p { margin: 0; }
-@media (min-width: 761px) {
+@media (max-width: 640px) {
   body.landing-home.nature-landing .landing-nbs-intro-inner {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+    margin-inline: auto;
+  }
+  body.landing-home.nature-landing .landing-nbs-intro h2 {
+    min-height: 0;
+    padding-block: 32px 48px;
   }
 }
 @media (max-width: 640px) {

@@ -195,7 +195,7 @@ if (impactExplorer) {
 }
 const personaRoutes = {
     community: "",
-    researcher: "./pages/evaluate.html",
+    researcher: "./pages/research-evidence.html",
     government: "",
     funder: "",
     student: "",
@@ -651,22 +651,6 @@ if (topicCarousel) {
     });
     window.matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false));
     menus.forEach(menu => {
-        const search = menu.querySelector('.nav-intro input');
-        search?.addEventListener('input', () => {
-            const term = search.value.trim().toLowerCase();
-            let matches = 0;
-            menu.querySelectorAll('.nav-groups section').forEach(group => {
-                const heading = group.querySelector('h3').textContent.toLowerCase();
-                const items = [...group.querySelectorAll('li')];
-                for (const item of items) {
-                    item.hidden = !(heading + ' ' + item.textContent.toLowerCase()).includes(term);
-                    if (!item.hidden)
-                        matches++;
-                }
-                group.hidden = items.every(item => item.hidden);
-            });
-            menu.querySelector('[role="status"]').hidden = matches > 0;
-        });
         menu.querySelector('summary')?.addEventListener('click', () => close(menu));
         menu.addEventListener('toggle', () => { if (menu.open)
             close(menu); });
@@ -729,4 +713,23 @@ if (topicCarousel) {
     });
     about.addEventListener('toggle', () => { if (!about.open)
         dismiss(); });
+})();
+// Keep long words intact when a page title shares its row with a sidebar.
+(() => {
+    const title = document.querySelector("h1");
+    if (!title || !window.ResizeObserver)
+        return;
+    const context = document.createElement("canvas").getContext("2d");
+    if (!context)
+        return;
+    context.font = "600 100px Arial, sans-serif";
+    const words = title.innerText.toUpperCase().split(/[\s-]+/);
+    const widest = Math.max(...words.map(word => context.measureText(word).width - 5.5 * word.length));
+    if (widest <= 0)
+        return;
+    new ResizeObserver(([entry]) => {
+        const width = entry.contentRect.width;
+        if (width > 1)
+            title.style.setProperty("--title-fit", Math.floor(width * 100 / widest) + "px");
+    }).observe(title);
 })();

@@ -1,0 +1,19 @@
+.strip-controls:not([hidden]) {
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  margin:0 24px 0 auto;
+}
+#topics .strip-controls { margin:-20px 0 0 auto; }
+.strip-controls button {
+  width:44px;
+  height:44px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#091331;
+  font:28px/1 Arial,sans-serif;
+  cursor:pointer;
+}
+.strip-controls button:disabled { color:#a1adba; cursor:default; }
+.strip-controls button:enabled:hover { color:#087dcc; }

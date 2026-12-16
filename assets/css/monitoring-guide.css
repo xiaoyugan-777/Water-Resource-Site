@@ -1,0 +1,11 @@
+#me-introduction #guide-title { font-size:clamp(32px,4.35vw,70px); }
+#approaches .monitoring-photo { margin:28px 0 0; }
+.monitoring-photo img { display:block; width:100%; height:auto; }
+.monitoring-photo figcaption { margin-top:8px; color:#e0f2ff; font:13px/1.5 Arial,sans-serif; }
+.monitoring-photo a { color:inherit; }
+@media(max-width:800px) {
+  #me-introduction #guide-title { font-size:clamp(30px,7.5vw,46px); }
+  #approaches.role-directory { display:flex; flex-direction:column; }
+  #approaches > div:first-child { display:contents; }
+  #approaches .monitoring-photo { order:3; }
+}

@@ -64,3 +64,11 @@
   .evaluation-banner-inner img { min-height: 0; height: 160px; }
   .evaluation-page .evaluate-metrics { grid-template-columns: 1fr; }
 }
+
+.evaluation-overview p { margin:20px 0 0; font:400 16px/1.5 Arial,sans-serif; color:#e0f2ff; }
+.evaluation-page #risk-profile { margin-top:40px; scroll-margin-top:32px; }
+.evaluation-page .evaluate-ready-panel { background:#1865a4; border-radius:0; }
+.evaluation-page .evaluate-ready-panel h3 { font-family:Arial,sans-serif; letter-spacing:-.04em; }
+.evaluation-page .evaluate-ready-outcome { border-color:rgb(255 255 255 / 42%); }
+.evaluation-page :is(.evaluate-choice-chip,.evaluate-monitoring-option,.evaluate-check-card) { position:relative; }
+.evaluation-page :is(.evaluate-choice-chip,.evaluate-monitoring-option,.evaluate-check-card) input { width:1px; height:1px; inset:0 auto auto 0; }

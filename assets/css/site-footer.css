@@ -1,71 +1,65 @@
-/* Shared by every public page, independently of its page layout or theme. */
+/* Keep gaps between sections on the same white canvas as the content. */
+html:has(.hub-footer),
+html body:has(.hub-footer),
+html body .page-shell:has(.hub-footer) {
+  background-color:#fff;
+}
+
 .hub-footer {
-  --hub-footer-brand-height: 108px;
-  --hub-footer-logo-size: 52px;
-  --hub-footer-font-size: 21px;
-  --hub-footer-link-font-size: 11px;
-  --hub-footer-brand-gap: 17px;
-  box-sizing: border-box;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: start;
-  width: 100%;
-  margin: 0;
-  padding: 0 24px 24px;
-  border-top: 1px solid #ccd6de;
-  background: #edf0f3;
-  color: #20394b;
-  font: 400 var(--hub-footer-font-size) / 1.15 Arial, Helvetica, sans-serif;
+  box-sizing:border-box;
+  width:100%;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(36px,4vw,72px) 0;
+  padding:clamp(36px,4vw,72px) max(4%,(100% - 1420px)/2) 32px;
+  background:linear-gradient(120deg,#12588f,#106ab1 65%,#1374b5);
+  color:white;
+  font:400 15px/1.4 Arial,Helvetica,sans-serif;
+  text-align:left;
 }
-
-.hub-footer .hub-footer-brand {
-  display: flex;
-  align-items: center;
-  min-height: var(--hub-footer-brand-height);
-  gap: var(--hub-footer-brand-gap);
-  color: #20394b;
-  font: inherit;
-  letter-spacing: -.035em;
-  text-decoration: none;
+.hub-footer a { color:inherit; text-decoration:none; }
+.hub-footer a:hover { text-decoration:underline; text-underline-offset:4px; }
+.hub-footer :is(a,summary):focus-visible { outline:2px solid white; outline-offset:3px; }
+.hub-signature { display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:32px; }
+.hub-signature p { margin:0; font:600 18px/1.08 Arial,sans-serif; letter-spacing:-.025em; color:white; text-transform:uppercase; }
+.hub-signature em { font:italic 1.04em/1.1 Georgia,serif; }
+.hub-social { display:flex; gap:22px; margin-left:-9px; }
+.hub-social a { display:grid; place-items:center; width:44px; height:44px; }
+.hub-social a:hover { background:#ffffff1f; }
+.hub-social svg { display:block; color:white; }
+.hub-join,.hub-footer summary { display:flex; align-items:center; justify-content:space-between; cursor:pointer; text-transform:uppercase; }
+.hub-join { width:min(80%,446px); padding-bottom:10px; border-bottom:1px solid #ffffff80; color:#e1f1ff; font:500 15px Arial,sans-serif; }
+.hub-join span,.hub-footer summary::after { width:32px; height:32px; background-color:#ffffff21; border-radius:2px; }
+.hub-join span { display:grid; place-items:center; font:25px/1 Arial,sans-serif; }
+.hub-footer .hub-wordmark {
+  font:900 clamp(58px,7vw,112px)/.85 Arial,sans-serif;
+  text-transform:uppercase; letter-spacing:-.075em; color:#a6deff;
+  background:linear-gradient(105deg,#b9e6ff85,#5bb6f055),url('../images/kaneohe-bay-share.jpg') center 55%/cover #bce6ff;
+  background-clip:text;
+  -webkit-text-fill-color:transparent; text-decoration:none;
 }
-
-.hub-footer-brand strong { font-weight: 760; }
-
-.hub-footer-brand img {
-  display: block;
-  flex: none;
-  width: var(--hub-footer-logo-size);
-  height: var(--hub-footer-logo-size);
-  object-fit: contain;
+.hub-footer-links details { border-bottom:1px solid #ffffff42; }
+.hub-footer summary { padding:14px 0; font:600 17px/1.3 Arial,sans-serif; color:white; list-style:none; }
+.hub-footer details:first-child summary { padding-top:0; }
+.hub-footer summary::-webkit-details-marker { display:none; }
+.hub-footer summary::after {
+  content:""; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 13l8 8 8-8' stroke='white' stroke-width='1.7' fill='none'/%3E%3C/svg%3E");
 }
-
-.hub-footer .hub-footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 12px 22px;
-}
-
-.hub-footer .hub-footer-links a {
-  color: #647b8c;
-  font: inherit;
-  font-size: var(--hub-footer-link-font-size);
-  text-decoration: none;
-}
-
-.hub-footer .hub-footer-links a:hover,
-.hub-footer .hub-footer-links a:focus-visible {
-  color: #216c99;
-  text-decoration: underline;
-}
-
-@media (max-width: 600px) {
-  .hub-footer {
-    --hub-footer-brand-height: 90px;
-    --hub-footer-logo-size: 38px;
-    --hub-footer-font-size: 17px;
-    --hub-footer-link-font-size: 9px;
-    --hub-footer-brand-gap: 10px;
-    padding-inline: 16px;
-  }
+.hub-footer details[open] summary::after { transform:rotate(180deg); }
+.hub-footer summary:hover::after,.hub-join:hover span { background-color:#ffffff40; }
+.hub-footer-links details > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:24px; padding:0 0 20px; }
+.hub-footer-links a { padding:10px 0; color:#e5f5ff; font:500 14px/1.4 Arial,sans-serif; text-transform:uppercase; }
+.hub-meta { grid-column:1/-1; display:flex; align-items:center; gap:clamp(24px,5vw,80px); color:#e2f3ff; font-size:13px; }
+.hub-meta span { margin-left:auto; width:50%; }
+.hub-footer small { margin-top:-20px; font-size:12px; color:#d5efff; }
+.hub-footer small a { text-decoration:underline; }
+@media(max-width:760px) {
+  .hub-footer { grid-template-columns:minmax(0,1fr); padding:36px 24px 28px; }
+  .hub-signature { gap:24px; }
+  .hub-social { gap:16px; }
+  .hub-join { width:100%; }
+  .hub-footer-links a { font-size:13px; padding:13px 0; }
+  .hub-footer summary { font-size:16px; }
+  .hub-meta { flex-wrap:wrap; gap:14px 24px; }
+  .hub-meta span { width:100%; }
 }
