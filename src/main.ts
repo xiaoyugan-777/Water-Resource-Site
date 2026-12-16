@@ -712,19 +712,36 @@ if (topicCarousel) {
   toggle.className = 'nature-menu-toggle';
   toggle.textContent = 'Menu';
   toggle.setAttribute('aria-controls', links!.id);
+  const home = document.getElementById('hub-home');
+  const behindMenu = home?.querySelectorAll<HTMLElement>('.hub-opening > :not(nav), .landing-main');
   const setMenu = (expanded: boolean) => {
+    if (expanded !== nav!.classList.contains('menu-expanded')) {
+      behindMenu?.forEach(element => { element.inert = expanded; });
+    }
     nav!.classList.toggle('menu-expanded', expanded);
     toggle.setAttribute('aria-expanded', String(expanded));
     if (!expanded) close();
   };
   links!.before(toggle);
   nav!.classList.add('has-menu-toggle');
-  setMenu(false);
+  // The opening and the home hero share one navigation, including its Get Started link.
+  const action = nav!.querySelector<HTMLAnchorElement>('.nature-nav-contact');
+  const compact = window.matchMedia(home
+    ? '(max-width: 760px), (max-width: 960px) and (max-height: 540px)'
+    : '(max-width: 760px)');
+  const syncLayout = () => {
+    setMenu(false);
+    if (!home || !action) return;
+    home.classList.toggle('compact-nav', compact.matches);
+    if (compact.matches) links!.append(action);
+    else links!.after(action);
+  };
+  syncLayout();
+  compact.addEventListener('change', syncLayout);
   toggle.addEventListener('click', () => setMenu(!nav!.classList.contains('menu-expanded')));
   document.addEventListener('click', event => {
     if (!nav!.contains(event.target as Node) || (event.target as Element | null)?.closest('a')) setMenu(false);
   });
-  window.matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false));
   menus.forEach(menu => {
     menu.querySelector<HTMLElement>('summary')?.addEventListener('click', () => close(menu));
     menu.addEventListener('toggle', () => { if (menu.open) close(menu); });
@@ -734,6 +751,8 @@ if (topicCarousel) {
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     const opened = menus.find(menu => menu.open);
+    // Consume Escape before the opening dialog treats it as a request to enter the site.
+    if (home && (opened || nav!.classList.contains('menu-expanded'))) event.preventDefault();
     close();
     if (opened) opened.querySelector<HTMLElement>('summary')?.focus();
     else if (nav!.classList.contains('menu-expanded')) {

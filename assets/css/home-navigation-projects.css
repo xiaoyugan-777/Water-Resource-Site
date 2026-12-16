@@ -70,13 +70,186 @@
   }
 }
 
-/* The navigation wraps to two rows on wider phones in landscape. */
-@media (min-width: 761px) and (max-width: 1199px) and (max-height: 360px) {
+/* On short tablet screens the full navigation still wraps to two rows. */
+@media (min-width: 961px) and (max-width: 1199px) and (max-height: 360px) {
   .page-shell:has(#home-landscape) > nav .nature-navigation-inner { row-gap: 0; padding-block: 4px 0; }
   .page-shell:has(#home-landscape) > nav :is(.nature-navigation-links, .nature-navigation-links > a, summary) {
     height: 44px;
     min-height: 44px;
   }
+}
+
+/* The same header sits over the opening photo and the home landscape. */
+#hub-home.compact-nav { --home-nav-height: 66px; }
+#hub-home.compact-nav .nature-navigation {
+  width: auto;
+  min-height: var(--home-nav-height);
+  background: transparent;
+}
+#hub-home.compact-nav .hub-opening > nav {
+  align-self: stretch;
+  margin: -6svh -6vw 0;
+}
+#hub-home.compact-nav .nature-navigation-inner {
+  width: 100%;
+  min-height: var(--home-nav-height);
+  padding: 0 max(10px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+  flex-wrap: nowrap;
+  justify-content: space-between;
+}
+#hub-home.compact-nav .nature-nav-brand {
+  font-size: 12px;
+  color: white;
+  background: transparent;
+}
+#hub-home.compact-nav #home-landscape {
+  /* Extend just the gradient behind the header, keeping the hero's content area intact. */
+  padding-top: var(--home-nav-height);
+  box-sizing: content-box;
+}
+#hub-home.compact-nav .page-shell:has(> .nature-navigation) #home-landscape {
+  margin-top: calc(-1 * var(--home-nav-height));
+}
+#hub-home.compact-nav .nature-menu-toggle {
+  position: relative;
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: #fff;
+  color: #1b1b1b;
+  font-size: 0;
+  cursor: pointer;
+}
+#hub-home.compact-nav .nature-menu-toggle::before,
+#hub-home.compact-nav .nature-menu-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 18px;
+  height: 2px;
+  border: 0;
+  background: currentColor;
+  transform: none;
+}
+#hub-home.compact-nav .nature-menu-toggle::before { box-shadow: 0 -6px, 0 6px; }
+#hub-home.compact-nav .menu-expanded .nature-menu-toggle::before { width: 22px; box-shadow: none; transform: rotate(45deg); }
+#hub-home.compact-nav .menu-expanded .nature-menu-toggle::after { width: 22px; transform: rotate(-45deg); }
+#hub-home.compact-nav .nature-menu-toggle:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+/* A full-screen dropdown with a pinned close button and a single scrolling list. */
+html:has(#hub-home.compact-nav .menu-expanded) { overflow: hidden; }
+#hub-home.compact-nav .nature-navigation-links { display: none; }
+#hub-home.compact-nav .menu-expanded .nature-navigation-inner {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template: var(--home-nav-height) minmax(0, 1fr) / 1fr auto;
+  gap: 0;
+  height: 100vh;
+  height: 100dvh;
+  padding: 0;
+  background: var(--nav-panel-background);
+}
+#hub-home.compact-nav .menu-expanded .nature-nav-brand {
+  justify-self: start;
+  margin-left: max(20px, env(safe-area-inset-left));
+  font-size: 16px;
+}
+#hub-home.compact-nav .menu-expanded .nature-menu-toggle {
+  margin-right: max(10px, env(safe-area-inset-right));
+  color: white;
+  background: #202020;
+}
+#hub-home.compact-nav .menu-expanded .nature-navigation-links {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: clamp(8px, 10svh - 50px, 40px) 0 max(16px, env(safe-area-inset-bottom));
+  background: none;
+  backdrop-filter: none;
+}
+#hub-home.compact-nav .nature-navigation-links > * { flex: none; }
+#hub-home.compact-nav :is(.nature-nav-dropdown > summary, .nature-navigation-links > a:not(.nature-nav-contact)) {
+  justify-content: space-between;
+  min-height: clamp(44px, 8svh, 62px);
+  padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+  border: 0;
+  border-bottom: 1px solid #ffffff40;
+  box-shadow: none;
+}
+#hub-home.compact-nav :is(.nature-nav-dropdown > summary, .nature-nav-dropdown > summary a, .nature-navigation-links > a:not(.nature-nav-contact)) {
+  color: white;
+  text-transform: none;
+  font: 500 clamp(20px, 5.8vw, 24px)/1.2 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.02em;
+}
+#hub-home.compact-nav .nature-nav-dropdown summary > span:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: 44px;
+  margin-right: -12px;
+  color: white;
+  font-size: 0;
+}
+#hub-home.compact-nav .nature-nav-dropdown summary > span:last-child::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-3px) rotate(45deg);
+}
+#hub-home.compact-nav .nature-navigation-links > a::after {
+  content: "↗" / "";
+  font: 32px/1 Arial, sans-serif;
+}
+#hub-home.compact-nav .nature-nav-dropdown:last-of-type { margin-bottom: 20px; }
+#hub-home.compact-nav .nature-navigation-links > .nature-nav-contact {
+  display: flex;
+  justify-content: space-between;
+  align-self: flex-start;
+  width: min(210px, 100% - 40px);
+  height: 46px;
+  min-height: 46px;
+  margin: auto 0 0 max(20px, env(safe-area-inset-left));
+  padding: 0 14px 0 18px;
+  border: 0;
+  border-radius: 2px;
+  color: #202020;
+  background: white;
+  font-size: 13px;
+}
+#hub-home.compact-nav .nav-mega {
+  position: static;
+  max-height: none;
+  background: #00294f40;
+  box-shadow: none;
+}
+#hub-home.compact-nav .menu-expanded :is(a, summary):focus-visible {
+  outline: 2px solid white;
+  outline-offset: -3px;
+}
+#hub-home.compact-nav .menu-expanded .nature-nav-contact:focus-visible { outline-color: #202020; }
+@media (prefers-reduced-motion: no-preference) {
+  #hub-home.compact-nav .menu-expanded .nature-navigation-inner { animation: home-menu-drop .25s ease-out; }
+  @keyframes home-menu-drop { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 }
 
 #assessment.landing-assessment-page {
