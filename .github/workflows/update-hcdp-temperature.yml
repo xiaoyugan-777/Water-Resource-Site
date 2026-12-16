@@ -12,6 +12,10 @@ on:
     - cron: '41 19 * * *'
   workflow_dispatch:
     inputs:
+      alternate_runner:
+        description: 'Retry from a macOS runner if the usual connection to HCDP fails'
+        type: boolean
+        default: false
       verify_only:
         description: 'Verify September 2026 in isolation; do not change website files or open a PR'
         type: boolean
@@ -23,7 +27,7 @@ permissions:
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.alternate_runner && 'macos-latest' || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

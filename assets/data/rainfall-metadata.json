@@ -1,6 +1,6 @@
 {
   "dataset": "HCDP statewide monthly rainfall",
-  "period": "2026-10",
+  "period": "2026-11",
   "unit": "mm",
   "status": "preliminary",
   "source": "Hawaiʻi Climate Data Portal (HCDP), API /raster; rainfall/new/month/statewide",
