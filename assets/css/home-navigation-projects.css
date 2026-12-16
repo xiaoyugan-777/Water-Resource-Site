@@ -1,33 +1,42 @@
 .landing-main { --island-ocean: #1865a4; }
-#home-landscape .hero-map {
-  background: url('../images/hawaii-atlas.svg') right 5% center / 55% auto no-repeat,
-    radial-gradient(ellipse at 97% 0%, #d6f1ffab, transparent 43%),
+#home-landscape.landing-hero {
+  background: radial-gradient(ellipse at 97% 0%, #d6f1ffab, transparent 43%),
     linear-gradient(132deg, transparent 49%, #91d8ff32 61%, transparent 73%),
     radial-gradient(ellipse at 82% 105%, #78ceff73, transparent 45%),
     linear-gradient(112deg, var(--island-ocean) 0%, #197fc6 40%, #359eef 72%, #78c3ff);
-  filter: none;
-  transform: none;
-}
-@media (max-width: 760px) {
-  #home-landscape .hero-map {
-    /* Only the island illustration occupies the lower half. */
-    background-size: 94% 50%, cover, cover, cover, cover;
-    background-position: center bottom, center, center, center, center;
-    background-repeat: no-repeat;
-  }
-  #home-landscape .landing-hero-content { align-self: start; }
-}
-#home-landscape.landing-hero {
   min-height: calc(100vh - var(--home-bars, 158px));
   min-height: calc(100dvh - var(--home-bars, 158px));
   display: grid;
   align-items: center;
 }
+#home-landscape .hero-map {
+  background: url('../images/hawaii-atlas.svg') right 5% center / 55% auto no-repeat;
+  filter: none;
+  transform: none;
+}
 #home-landscape .landing-hero-content {
   padding-block: clamp(16px, 6svh, 72px);
 }
 @media (max-width: 760px) {
-  #home-landscape.landing-hero { --home-bars: 130px; }
+  #home-landscape.landing-hero {
+    --home-bars: 130px;
+    /* Center the copy between equal tracks, reserving room for the islands on short screens. */
+    height: calc(100dvh - var(--home-bars));
+    min-height: min-content;
+    grid-template-rows: minmax(0, 1fr) auto minmax(min(34vw, clamp(120px, 18svh, 170px)), 1fr);
+  }
+  #home-landscape .landing-hero-content {
+    grid-row: 2;
+    align-self: center;
+    padding-block: 16px;
+  }
+  #home-landscape .hero-map {
+    grid-row: 3;
+    position: relative;
+    align-self: stretch;
+    background-position: center;
+    background-size: 94% 100%;
+  }
 }
 
 
