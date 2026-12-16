@@ -1,7 +1,9 @@
 /* Three tutorial columns use the same track width as the five-step guide. */
 .question-flow, .tutorials-grid {
   --gap:clamp(14px,1.35vw,26px);
-  --card-width:max(222px, (100vw - 56px - 4 * var(--gap)) / 5);
+  /* Preserve the next-step preview on phones and fit all five on desktop. */
+  --step-min:min((100vw - 40px) * .82, clamp(222px, 354px - 11vw, 288px));
+  --card-width:max(var(--step-min), (100vw - 56px - 4 * var(--gap)) / 5);
   --pad:clamp(14px,1.1vw,20px);
   --heading-size:clamp(18px,1.4vw,24px);
   --body-size:clamp(15px,1.08vw,19px);
@@ -11,6 +13,9 @@
   grid-template-columns:repeat(3,minmax(0,var(--card-width)));
   justify-content:center;
   grid-auto-rows:1fr;
+}
+@media(max-width:860px) {
+  .tutorials-library .tutorials-grid { grid-template-columns:repeat(auto-fit,minmax(0,var(--card-width))); }
 }
 .tutorials-library #tutorials-list-title {
   max-width:calc(3 * var(--card-width) + 2 * var(--gap));
@@ -35,10 +40,3 @@ html body.tutorials-page .tutorial-card .me-process-icon {
 html body.tutorials-page .tutorial-card h3 { font-size:var(--heading-size); line-height:1.12; text-wrap:balance; }
 html body.tutorials-page .tutorial-card p { font-size:var(--body-size); line-height:1.48; margin-bottom:22px; }
 html body.tutorials-page .tutorial-card > a { min-width:0; gap:8px; padding:8px 12px; min-height:44px; }
-@media(max-width:760px) {
-  .tutorials-library .tutorials-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
-@media(max-width:600px) {
-  .question-flow, .tutorials-grid { --card-width:calc((100vw - 40px) * .82); }
-  .tutorials-library .tutorials-grid { grid-template-columns:var(--card-width); }
-}
