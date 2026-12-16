@@ -47,12 +47,14 @@
 .start-links small { color:#1269ae; flex:none; }
 .start-links a:focus-visible { outline-offset:-2px; }
 @media(max-width:600px) {
-  .start-search #guide-title { font-size:clamp(34px,8vw,46px) !important; }
+  /* Keep the intended line break before the island photo on narrow screens. */
+  .start-search #guide-title { font-size:clamp(1.5rem,8.3vw,38px) !important; }
+  .guide-options section > h2, .guide-options .role-intro h2 { font-size:clamp(1.5rem,8vw,34px); }
   .hub-guide .start-search #guide-title + p { font-size:16px !important; }
   .start-form input { padding:0 14px; }
   .start-form button { padding:0 18px; }
-  .start-paths { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; margin-top:16px; }
-  .start-paths a { justify-content:center; font-size:14px; }
+  .start-paths { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px; margin-top:16px; text-align:left; }
+  .start-paths a { font-size:14px; }
 }
 .hub-guide .start-form button { width:auto; min-width:0; flex:none; }
 .hub-guide .start-form input { width:0; flex:1 1 0%; }
@@ -84,6 +86,5 @@
 #faqs :is(summary,a):focus-visible { outline:2px solid #0879d1; outline-offset:3px; }
 @media(max-width:600px) {
   .hub-guide > header.start-search { padding:48px 7% 20px; }
-  .start-paths { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .start-links a { flex-direction:column; align-items:flex-start; gap:4px; }
 }
